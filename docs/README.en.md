@@ -1,8 +1,10 @@
 # ChiZMAP · 芝士地图
 
+![ChiZMAP · illustrated cover](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/cover.jpg)
+
 [简体中文](../README.md) | **English**
 
-[Repository](https://github.com/imjiangziya/chizmap) · [Download SPK](https://github.com/imjiangziya/chizmap/releases/download/v1.0.0/ChiZMAP-1.0.0.spk) · [Releases](https://github.com/imjiangziya/chizmap/releases)
+[Repository](https://github.com/imJIANGZiYa/chizmap) · [Download SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.0/ChiZMAP-1.0.0.spk) · [Releases](https://github.com/imJIANGZiYa/chizmap/releases)
 
 **1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
 
@@ -20,6 +22,22 @@ Find photos by location and follow a trip through time. ChiZMAP uses your existi
 - Keep a local IndexedDB index and manually save or restore snapshots on the NAS.
 - Use a desktop or mobile browser, or add a PWA shortcut to the home screen.
 
+## Screenshots
+
+**Filter by date.** Select a start and end date to show only photos taken during that period.
+
+![Photo clusters with the date filter open](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/time-filter.jpg)
+
+**Explore a place.** Select a cluster to see photos from that location grouped by date.
+
+![Location gallery alongside the map](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/place-gallery.jpg)
+
+| Mobile map with space selector | Basemap and key settings |
+|:---:|:---:|
+| ![Shared space on mobile](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/mobile-map.jpg) | ![Local cache and basemap options](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/mobile-settings.jpg) |
+
+Screenshots from 1.0.0. Some thumbnails are obscured for privacy. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · © [Tianditu](https://www.tianditu.gov.cn/).
+
 ## Installation
 
 DSM build `1.0.0-0001` keeps the package ID and entry path from 0.4.0-0021. The Chinese labels below match the app.
@@ -30,7 +48,7 @@ DSM build `1.0.0-0001` keeps the package ID and entry path from 0.4.0-0021. The 
 4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.0.spk` from the release.
 5. **Open ChiZMAP** from the DSM menu or use the path below. Sign in to Photos in the same browser first, then return to ChiZMAP and check the session.
 
-Keep the full path, including `/webman/`. Replace the example host with the address shown by DSM or QuickConnect.
+**Add `/webman/` manually.** After opening ChiZMAP from the DSM menu, replace `/3rdparty/` with `/webman/3rdparty/` in the address bar and press Enter. Keep the existing host and port. Include `/webman/` only once. Replace the example host with the address shown by DSM or QuickConnect.
 
 - **LAN** — `http://192.0.2.10:5000/webman/3rdparty/PhotoMapBeta/index.html`
 - **QC Direct** — `https://your-id.direct.quickconnect.cn/webman/3rdparty/PhotoMapBeta/index.html`

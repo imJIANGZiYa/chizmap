@@ -1,8 +1,10 @@
 # ChiZMAP · 芝士地图
 
+![ChiZMAP 芝士地图 · 产品示意图](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/cover.jpg)
+
 **简体中文** | [English](docs/README.en.md)
 
-[项目主页](https://github.com/imjiangziya/chizmap) · [下载安装包](https://github.com/imjiangziya/chizmap/releases/download/v1.0.0/ChiZMAP-1.0.0.spk) · [全部版本](https://github.com/imjiangziya/chizmap/releases)
+[项目主页](https://github.com/imJIANGZiYa/chizmap) · [下载安装包](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.0/ChiZMAP-1.0.0.spk) · [全部版本](https://github.com/imJIANGZiYa/chizmap/releases)
 
 **1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](docs/zh-CN/LICENSE.md)
 
@@ -21,6 +23,22 @@
 - IndexedDB 本地索引及 NAS Manifest/Chunk 快照备份恢复。
 - 手机、桌面浏览器及添加到主屏幕的 PWA 快捷入口。
 
+## 实机截图
+
+**按时间找照片**　选定起止日期后，地图只显示这段时间内的拍摄点。
+
+![地图聚合点和右上角的日期筛选器](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/time-filter.jpg)
+
+**按地点浏览**　点开聚合点，左侧按日期列出该地点的照片。
+
+![地点照片列表和对应的地图位置](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/place-gallery.jpg)
+
+| 手机地图 · 切换个人或共享空间 | 底图设置 · 选择地图服务并填写 Key |
+|:---:|:---:|
+| ![手机上的共享空间地图](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/mobile-map.jpg) | ![手机上的本地缓存和底图设置](https://raw.githubusercontent.com/imJIANGZiYa/chizmap/main/docs/images/mobile-settings.jpg) |
+
+截图来自 1.0.0，部分缩略图已打码。地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright) · © [天地图](https://www.tianditu.gov.cn/)。
+
 ## 安装
 
 DSM 内部版本为 `1.0.0-0001`，沿用 0.4.0-0021 的套件 ID 和访问路径。
@@ -31,7 +49,7 @@ DSM 内部版本为 `1.0.0-0001`，沿用 0.4.0-0021 的套件 ID 和访问路�
 4. **手动安装 ChiZMAP SPK。** 在 DSM 套件中心选择「手动安装」，上传正式发布页提供的 `ChiZMAP-1.0.0.spk`，并按提示完成安装。
 5. **打开 ChiZMAP。** 安装后可从 DSM 菜单打开 ChiZMAP，也可使用下方套件页面路径直接访问。首次使用先在同一浏览器打开 Synology Photos 并完成登录，再回到 ChiZMAP 检查会话。
 
-ChiZMAP 的套件入口路径必须保留 `/webman/` 中间路径：
+**手动补上 `/webman/`。** 从 DSM 菜单打开后，在地址栏将 `/3rdparty/` 改为 `/webman/3rdparty/`，保留原来的域名和端口，再按回车。地址中只保留一个 `/webman/`。完整路径如下。
 
 `/webman/3rdparty/PhotoMapBeta/index.html`
 
