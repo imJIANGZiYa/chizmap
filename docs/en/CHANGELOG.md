@@ -4,7 +4,7 @@
 
 ## Documentation revision for 1.0.0
 
-- Pages 21–25 cover upgrades, permissions, one home library, troubleshooting and removal. Page 8 keeps the manual path fix. Page 10 explains what Cancel means at the cursor prompt.
+- Pages 21–25 cover upgrades, permissions, one home library, troubleshooting and removal. Page 8 lists the full entry path, three connection examples and the Page not found exception. Page 10 explains what Cancel means at the cursor prompt.
 - This update affects repository documentation only. The original package and tag retain their own copies. Read the [English guide](../manuals/ChiZMAP-1.0.0-en.pdf) or [Chinese guide](../manuals/ChiZMAP-1.0.0-zh-CN.pdf).
 
 ## 1.0.0 release
@@ -29,4 +29,4 @@ Based on 0.4.0-0021. The display name drops Beta and the DSM, PWA and browser ic
 
 ### Remaining checks
 
-Photos may return stale GPS. The DSM menu path needs the documented workaround. Recheck login, pagination, thumbnails and updates after DSM or Photos upgrades. Development observations cannot replace installation tests on each target version.
+Photos may return stale GPS. If DSM shows Page not found, use the full URL for your connection mode on page 8. Recheck login, pagination, thumbnails and updates after DSM or Photos upgrades. Development observations cannot replace installation tests on each target version.

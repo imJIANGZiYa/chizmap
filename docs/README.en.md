@@ -76,13 +76,17 @@ DSM build `1.0.0-0001` keeps the package ID and entry path from 0.4.0-0021. The 
 4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.0.spk` from the release.
 5. **Open ChiZMAP** from the DSM menu or use the path below. Sign in to Photos in the same browser first, then return to ChiZMAP and check the session.
 
-**Known 1.0.0 menu issue. Add `/webman/` manually.** After opening ChiZMAP from the DSM menu, replace `/3rdparty/` with `/webman/3rdparty/` in the address bar and press Enter. Keep the existing host and port. Include `/webman/` only once. Keep the original package ID `PhotoMapBeta` and bookmark the corrected URL. Replace the example host with the address shown by DSM or QuickConnect.
+**The full ChiZMAP URL path** is `/webman/3rdparty/PhotoMapBeta/index.html`. Here are example URLs for three connection modes.
 
 - **LAN** — `http://192.0.2.10:5000/webman/3rdparty/PhotoMapBeta/index.html`
 - **QC Direct** — `https://your-id.direct.quickconnect.cn/webman/3rdparty/PhotoMapBeta/index.html`
 - **QC Relay** — `https://your-id.cn4.quickconnect.cn/webman/3rdparty/PhotoMapBeta/index.html`
 
-The relay node `cn4` is illustrative. Actual nodes vary by account, region and negotiation. For remote access, use a trusted HTTPS entry. Avoid opening extra public ports or enabling UPnP for ChiZMAP.
+Replace the example host with the actual NAS address or QuickConnect hostname. The relay node `cn4` is illustrative. Actual nodes vary by account, region and negotiation. For remote access, use a trusted HTTPS entry. Avoid opening extra public ports or enabling UPnP for ChiZMAP.
+
+### Exception if DSM shows Page not found
+
+If the DSM menu opens a Page not found screen, use the complete URL above for your connection mode, with your actual NAS address or QuickConnect hostname. See the screenshot on [page 8 of the English guide](manuals/ChiZMAP-1.0.0-en.pdf#page=8).
 
 ## First scan
 

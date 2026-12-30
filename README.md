@@ -77,17 +77,17 @@ DSM 内部版本为 `1.0.0-0001`，沿用 0.4.0-0021 的套件 ID 和访问路�
 4. **手动安装 ChiZMAP SPK。** 在 DSM 套件中心选择「手动安装」，上传正式发布页提供的 `ChiZMAP-1.0.0.spk`，并按提示完成安装。
 5. **打开 ChiZMAP。** 安装后可从 DSM 菜单打开 ChiZMAP，也可使用下方套件页面路径直接访问。首次使用先在同一浏览器打开 Synology Photos 并完成登录，再回到 ChiZMAP 检查会话。
 
-**1.0.0 已知入口问题：手动补上 `/webman/`。** 从 DSM 菜单打开后，在地址栏将 `/3rdparty/` 改为 `/webman/3rdparty/`，保留原来的域名和端口，再按回车。地址中只保留一个 `/webman/`。建议收藏修正后的地址。路径中的 `PhotoMapBeta` 是保留的套件 ID。
-
-`/webman/3rdparty/PhotoMapBeta/index.html`
-
-三种常见网络状态的地址示例（均为示意地址，请替换为实际 NAS 内网地址或 DSM / QuickConnect 当前提供的域名）：
+**ChiZMAP 的完整网址后缀**是 `/webman/3rdparty/PhotoMapBeta/index.html`。以下是三种连接状态的示例网址。
 
 - **LAN 局域网：** `http://192.0.2.10:5000/webman/3rdparty/PhotoMapBeta/index.html`
 - **QC Direct：** `https://your-id.direct.quickconnect.cn/webman/3rdparty/PhotoMapBeta/index.html`
 - **QC Relay：** `https://your-id.cn4.quickconnect.cn/webman/3rdparty/PhotoMapBeta/index.html`
 
-QC Relay 示例中的 `cn4` 仅用于说明区域节点形式，不代表所有用户都会使用该节点。QuickConnect 实际域名及节点可能因区域、账号和连接协商而不同，请以实际进入 DSM / ChiZMAP 时地址栏显示的域名为准。不要删掉 `/webman/`。外网访问建议使用可信 HTTPS 入口，不要为 ChiZMAP 额外开放公网端口或启用 UPnP。
+QC Relay 示例中的 `cn4` 仅用于说明区域节点形式，不代表所有用户都会使用该节点。QuickConnect 实际域名及节点可能因区域、账号和连接协商而不同，请以实际进入 DSM / ChiZMAP 时地址栏显示的域名为准。外网访问建议使用可信 HTTPS 入口，不要为 ChiZMAP 额外开放公网端口或启用 UPnP。
+
+### 例外情况 页面不存在
+
+如果从 DSM 菜单打开时出现「抱歉，您所指定的页面不存在」，请按当前连接方式直接访问上方的完整网址，使用实际的 NAS 地址或 QuickConnect 域名。报错画面见[中文手册第 8 页](docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf#page=8)。
 
 ## 首次建立索引
 
