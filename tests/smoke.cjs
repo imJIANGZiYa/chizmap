@@ -110,7 +110,7 @@ async function run() {
   const info = fs.readFileSync(path.join(ui, '../INFO'), 'utf8');
   const config = JSON.parse(fs.readFileSync(path.join(ui, 'config'), 'utf8'));
   assert.ok(info.includes('package="PhotoMapBeta"'));
-  assert.ok(info.includes('version="1.0.1-0001"'));
+  assert.ok(info.includes('version="1.0.1-0002"'));
   assert.ok(info.includes('maintainer="城芝士"'));
   assert.ok(html.includes('rel="manifest" href="manifest.webmanifest?v=1.0.1"'));
   assert.ok(html.includes('rel="apple-touch-icon"'));

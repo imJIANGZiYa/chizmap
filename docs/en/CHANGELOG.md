@@ -5,8 +5,10 @@
 ## 1.0.1
 
 - Open in DSM Package Center uses the complete site-root path `/webman/3rdparty/PhotoMapBeta/index.html` on the current LAN NAS origin.
-- The package ID, app ID and index format carry over from 1.0.0. DSM build is `1.0.1-0001`.
+- Restored the collapsible map attribution control and styles from the local 1.0.0-0001 package. ArcGIS layers display Powered by Esri in their credits.
+- The package ID, app ID and index format carry over from 1.0.0. DSM build is `1.0.1-0002`.
 - Local index isolation when switching DSM accounts is a near-term P1. The on-device result and workaround are documented. [Privacy and data](PRIVACY.md)
+- P2 open issue: ArcGIS OSM vector and raster layers can fail to load on iPhone.
 
 ## Documentation revision for 1.0.0
 

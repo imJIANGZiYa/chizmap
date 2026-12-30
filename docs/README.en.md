@@ -68,7 +68,7 @@ Include your NAS model, full DSM build number, Synology Photos version, browser 
 
 The separate 1.0.0 PDF guides remain useful for general operation. For opening 1.0.1, follow this section. Pages 21–25 cover upgrades, permissions, performance observations, troubleshooting and removal.
 
-DSM build `1.0.1-0001` keeps the package ID and map path from 1.0.0. The Chinese labels below match the app.
+DSM build `1.0.1-0002` keeps the package ID and map path from 1.0.0. The Chinese labels below match the app.
 
 1. **Start Synology Photos.** Install it in Package Center and verify that you can browse the personal or shared space you need.
 2. **Configure the Photos alias.** In DSM, open Control Panel → Login Portal → Applications → Synology Photos. Enable the custom alias, enter `photo` and save. The `/photo` path opens Photos. ChiZMAP uses a separate path.
@@ -151,6 +151,8 @@ Repeated Direct probe failures show a warning. To reconnect, open **连接与恢
 Entries are stored separately per QuickConnect ID. A first Relay visit can record the entry automatically. If you arrive through Direct without a saved entry, enter the original QuickConnect URL manually.
 
 ## Known limitations
+
+- **P2: ArcGIS OSM vector and raster layers can fail to load on iPhone.** The reported issue persisted after restoring the collapsible attribution control. Try another basemap if affected.
 
 - Version 1.0.0 has not undergone a comprehensive independent security audit. After a DSM or Photos upgrade, check visibility and test a small scan, thumbnails, dates and an update in a separate profile. Pause writes and keep snapshots if results look wrong.
 
