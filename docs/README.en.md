@@ -16,7 +16,7 @@
 
 Find photos by location and follow a trip through time. ChiZMAP uses your existing Synology Photos session, reads only media available to your account and leaves originals unchanged.
 
-[DSM compatibility](#dsm-compatibility) · [Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
+[iPhone tests](#iphone-tests-with-a-large-library) · [DSM compatibility](#dsm-compatibility) · [Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
 
 ## Features
 
@@ -42,9 +42,15 @@ Find photos by location and follow a trip through time. ChiZMAP uses your existi
 
 Screenshots from 1.0.0. Some thumbnails are obscured for privacy. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · © [Tianditu](https://www.tianditu.gov.cn/).
 
+## iPhone tests with a large library
+
+**The author successfully loaded the full map for each space on both an iPhone 16 Pro Max and a standard iPhone 13.** The test library contained 466,503 media records across personal (82,969) and shared (383,534) spaces. Spaces load separately. The map plots items with valid GPS coordinates without downloading all the originals.
+
+**50,000 GPS records is a warning threshold, not a limit.** Above that count in the selected space, automatic loading pauses on mobile. Tap **仍然加载完整地图** (Load full map anyway) to continue. Results can vary with available memory and browser. See page 23 of the guide for scan and migration timings.
+
 ## DSM compatibility
 
-**ChiZMAP 1.0.0 passed testing on DSM 7.2.2.** Testing is underway on DSM 7.3 and 7.4.
+**ChiZMAP 1.0.0 passed testing on both DSM 7.2.1 and DSM 7.2.2.** Testing is underway on DSM 7.3 and 7.4.
 
 If you already run DSM 7.3 or 7.4, please try ChiZMAP and share your results in [GitHub Issues](https://github.com/imJIANGZiYa/chizmap/issues). Reports of successful installs, sign-ins, scans, thumbnail loading and index updates are just as welcome as bug reports.
 
@@ -130,7 +136,6 @@ Entries are stored separately per QuickConnect ID. A first Relay visit can recor
 
 ## Known limitations
 
-- The author recorded 466,503 media items across two spaces on a DS920+ (4 GB, DSM 7.2.1), including items without GPS. See page 23 for timings from different runs. Automatic full map loading pauses on mobile above 50,000 GPS records in one space.
 - Version 1.0.0 has not undergone a comprehensive independent security audit. After a DSM or Photos upgrade, check visibility and test a small scan, thumbnails, dates and an update in a separate profile. Pause writes and keep snapshots if results look wrong.
 
 - Open the folder or image in Photos first if a thumbnail is unavailable.
