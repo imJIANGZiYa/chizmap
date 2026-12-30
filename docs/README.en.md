@@ -10,6 +10,8 @@
 
 [Changelog and migration](en/CHANGELOG.md) · [Shared devices and cleanup](en/PRIVACY.md)
 
+[Developer notes · Why I built ChiZMAP](en/PROJECT_STORY.md)
+
 **1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
 
 **imJIANGZiYa&城芝士** · [Project attribution](../NOTICE)

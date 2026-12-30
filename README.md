@@ -10,6 +10,8 @@
 
 [更新记录与迁移](CHANGELOG.md) · [共用设备与卸载清理](docs/zh-CN/PRIVACY.md)
 
+[开发随笔 · 我为什么做芝士地图](docs/zh-CN/PROJECT_STORY.md)
+
 **1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](docs/zh-CN/LICENSE.md)
 
 **imJIANGZiYa&城芝士** · [项目署名](NOTICE)
