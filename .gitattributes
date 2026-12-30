@@ -1,0 +1,6 @@
+* text=auto eol=lf
+scripts/* text eol=lf
+*.png binary
+*.PNG binary
+*.spk binary
+*.zip binary

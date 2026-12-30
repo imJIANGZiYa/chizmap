@@ -1,0 +1,28 @@
+{
+  "name": "ChiZMAP · 芝士地图",
+  "short_name": "ChiZMAP",
+  "description": "Synology Photos personal photo atlas",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7efe5",
+  "theme_color": "#f6eee5",
+  "icons": [
+    {
+      "src": "images/chizmap-192.png?v=1.0.0",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/chizmap-512.png?v=1.0.0",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "images/chizmap-maskable-512.png?v=1.0.0",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

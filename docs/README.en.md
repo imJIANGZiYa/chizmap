@@ -1,0 +1,123 @@
+# ChiZMAP · 芝士地图
+
+[简体中文](../README.md) | **English**
+
+[Repository](https://github.com/imjiangziya/chizmap) · [Download SPK](https://github.com/imjiangziya/chizmap/releases/download/v1.0.0/ChiZMAP-1.0.0.spk) · [Releases](https://github.com/imjiangziya/chizmap/releases)
+
+**1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
+
+**imJIANGZiYa&城芝士** · [Project attribution](../NOTICE)
+
+Find photos by location and follow a trip through time. ChiZMAP uses your existing Synology Photos session, reads only media available to your account and leaves originals unchanged.
+
+[Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
+
+## Features
+
+- Explore personal and shared spaces on a map, with GPS points, clusters, a timeline and photo details.
+- Switch basemaps and adapt coordinate display.
+- Run a full scan, migrate an older index or sync additions, deletions, edits and moves through Browse.Diff.
+- Keep a local IndexedDB index and manually save or restore snapshots on the NAS.
+- Use a desktop or mobile browser, or add a PWA shortcut to the home screen.
+
+## Installation
+
+DSM build `1.0.0-0001` keeps the package ID and entry path from 0.4.0-0021. The Chinese labels below match the app.
+
+1. **Start Synology Photos.** Install it in Package Center and verify that you can browse the personal or shared space you need.
+2. **Configure the Photos alias.** In DSM, open Control Panel → Login Portal → Applications → Synology Photos. Enable the custom alias, enter `photo` and save. The `/photo` path opens Photos. ChiZMAP uses a separate path.
+3. **For QuickConnect access**, enable QuickConnect and allow Synology Photos in the advanced external access settings. LAN access works without QuickConnect.
+4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.0.spk` from the release.
+5. **Open ChiZMAP** from the DSM menu or use the path below. Sign in to Photos in the same browser first, then return to ChiZMAP and check the session.
+
+Keep the full path, including `/webman/`. Replace the example host with the address shown by DSM or QuickConnect.
+
+- **LAN** — `http://192.0.2.10:5000/webman/3rdparty/PhotoMapBeta/index.html`
+- **QC Direct** — `https://your-id.direct.quickconnect.cn/webman/3rdparty/PhotoMapBeta/index.html`
+- **QC Relay** — `https://your-id.cn4.quickconnect.cn/webman/3rdparty/PhotoMapBeta/index.html`
+
+The relay node `cn4` is illustrative. Actual nodes vary by account, region and negotiation. For remote access, use a trusted HTTPS entry. Avoid opening extra public ports or enabling UPnP for ChiZMAP.
+
+## First scan
+
+Select **重新扫描** (rescan) and wait for completion. For subsequent updates, use **更新索引** (update index). After upgrading or restoring an index without a cursor, the first update reconciles basic fields and establishes a cursor.
+
+## Incremental updates
+
+- Each space has its own cursor. Routine updates fetch changes only. With no changes, the map stays loaded. The first update of an older snapshot can take longer.
+- If an event cannot be resolved, you can rebuild. The old index remains until the new operation succeeds.
+- GPS-only edits and GPS removal are unreliable. A change event can arrive before Photos returns fresh details. A normal refresh preserves valid coordinates.
+- Restore a snapshot cursor only after confirming the same NAS, account and visibility scope. Otherwise restore just the index and let the next update initialize the cursor.
+
+## Basemaps and keys
+
+OpenFreeMap and the current ArcGIS World Imagery endpoint work without entering a key. Access limits and redistribution terms still apply.
+
+### ArcGIS OSM vector and raster
+
+Open **配置地图 Key** (configure map keys), enter your ArcGIS key and save to enable these layers.
+
+### Tianditu vector and satellite
+
+1. Register at [Tianditu](https://www.tianditu.gov.cn/), sign in and complete the required developer verification.
+2. Create an application in the [developer console](https://console.tianditu.gov.cn/api/key).
+3. Choose a suitable category, select the browser application type and restrict origins to your deployment domains where supported.
+4. Review the agreement, submit and copy the application key (`tk`).
+5. Save the key in **配置地图 Key** and select a Tianditu layer. No separate server key is needed.
+
+Check the console for current verification, free quotas and limits. See the [illustrated application guide in Chinese](https://help.supermap.com/iDesktopx/zh/tutorial/DataProcessing/DataManagement/MapWorldKey.html).
+
+### Troubleshooting
+
+Keys stay in localStorage and are excluded from NAS snapshots. Different devices or LAN and QuickConnect origins may need separate setup. Keep keys private and restrict privileges. If a map fails, check expiration, permissions, quotas, origin restrictions and connectivity before changing anything. Keep the security policy enabled. See [service terms](en/THIRD_PARTY_NOTICES.md).
+
+## Add to home screen
+
+Use Add to Home Screen or Install App where supported. Re-add the shortcut to refresh a stale icon without clearing site data. iOS uses `apple-touch-icon`. Manifest-aware browsers use the 192 and 512 px icons in `ui/manifest.webmanifest`.
+
+The PWA provides a shortcut and standalone window. Background sync and offline photos or maps are not guaranteed. Browsers can reclaim local storage. Your local index cannot replace a backup of the originals.
+
+## Data and compatibility
+
+- IndexedDB uses `whatsomap-index`, schema v2, with separate `personal` and `shared` records.
+- Snapshots use a manifest and 64 shards under `/home/PhotoMap`. Branding and UI changes preserve this format and path.
+- You control saves and restores. Snapshots never sync automatically.
+- Use one writer per space at a time for scans, updates, restores and snapshot saves. Multiple devices can browse concurrently, but there is no cross-device write lock.
+- Preserve IndexedDB and NAS snapshots during installation and upgrades. Avoid clearing site data.
+
+## QuickConnect recovery
+
+Repeated Direct probe failures show a warning. To reconnect, open **连接与恢复** (connection and recovery) and manually retry through the original QuickConnect entry. This may still negotiate Direct. Direct does not necessarily mean LAN.
+
+Entries are stored separately per QuickConnect ID. A first Relay visit can record the entry automatically. If you arrive through Direct without a saved entry, enter the original QuickConnect URL manually.
+
+## Known limitations
+
+- Open the folder or image in Photos first if a thumbnail is unavailable.
+- Photos may return stale coordinates after GPS removal until its index refreshes.
+- Pagination, cursor retention and DSM compatibility need verification on your NAS.
+- Keep a manual full scan available as a consistency check.
+
+## Build and test
+
+Use Python 3.9+ for packaging and Node.js for tests. Run from the repository root.
+
+```bash
+python3 build-spk.py --check
+python3 build-spk.py ./ChiZMAP-1.0.0.spk
+node tests/smoke.cjs
+node tests/connection-mode.test.cjs
+node tests/map-security.test.cjs
+```
+
+The builder checks identity, privileges, entry paths, icon sizes and archive contents. It refuses to overwrite an existing SPK. Inspect the archive and test installation on the target DSM.
+
+## Privacy and security
+
+ArcGIS and Tianditu keys are stored in browser localStorage and sent to the relevant provider. Redact NAS addresses, QuickConnect IDs, accounts, cookies, SID, SynoToken and map keys before sharing diagnostics. Snapshots and reports can contain photo IDs, filenames or locations. Read the [privacy guide](en/PRIVACY.md) and [security review](en/SECURITY_REVIEW.md).
+
+## License and credits
+
+Original code uses [GNU GPL version 3 only](../LICENSE) with a [section 7(b) attribution term](../NOTICE). When distributing modifications, preserve the author and original project attribution, mark and date changes, and provide recipients with corresponding source. See [redistribution guidance](en/LICENSE.md).
+
+Thanks to MapLibre GL JS and the map data contributors. Preserve the [bundled licenses](../ui/LICENSE.txt) and follow the [map service terms](en/THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="strict-origin-when-cross-origin" name="referrer"/><meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; img-src 'self' blob: data: https://tiles.openfreemap.org https://basemapstyles-api.arcgis.com https://static-map-tiles-api.arcgis.com https://server.arcgisonline.com https://basemaps.arcgis.com https://basemaps-api.arcgis.com https://cdn.arcgis.com https://www.arcgis.com https://t0.tianditu.gov.cn; connect-src 'self' https://tiles.openfreemap.org https://basemapstyles-api.arcgis.com https://static-map-tiles-api.arcgis.com https://server.arcgisonline.com https://basemaps.arcgis.com https://basemaps-api.arcgis.com https://cdn.arcgis.com https://www.arcgis.com https://t0.tianditu.gov.cn; worker-src 'self'; font-src 'self' data: https://tiles.openfreemap.org https://basemapstyles-api.arcgis.com https://static-map-tiles-api.arcgis.com https://server.arcgisonline.com https://basemaps.arcgis.com https://basemaps-api.arcgis.com https://cdn.arcgis.com https://www.arcgis.com https://t0.tianditu.gov.cn; base-uri 'none'; form-action 'self'; media-src 'self' blob:; object-src 'none'; manifest-src 'self'" http-equiv="Content-Security-Policy"/><link href="maplibre-gl.css?v=0312" rel="stylesheet"/><meta name="theme-color" content="#f6eee5"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="ChiZMAP"/><link rel="manifest" href="manifest.webmanifest?v=1.0.0"/><link rel="apple-touch-icon" sizes="180x180" href="images/chizmap-180.png?v=1.0.0"/><link rel="icon" type="image/png" sizes="32x32" href="images/chizmap-32.png?v=1.0.0"/><title>ChiZMAP · 芝士地图</title><style>*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;color:#233630;background:#e8edf0}main{position:fixed;inset:0;overflow:hidden}#map{position:absolute;inset:0}header,.panelhead,#statusbar,#mapcontrols,#detail{display:flex;align-items:center;gap:8px}header{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;background:#fff;padding:8px 12px;border-radius:12px;box-shadow:0 2px 12px #0002;z-index:2}header strong{font-size:20px;white-space:nowrap;letter-spacing:-1px}em{font-style:normal;color:#008b80}.space{margin-left:auto;font-size:0}.space select{font-size:16px}#sessionstate{font-size:12px;color:#52665d}#connectionmode{font-size:10px;line-height:1;padding:5px 7px;border-radius:999px;background:#e8edf0;color:#52665d;white-space:nowrap}#connectionmode[data-mode="lan"]{background:#e7f1ff;color:#245b9b}#connectionmode[data-mode="qc-direct"]{background:#e5f5ec;color:#176b42}#connectionmode[data-mode="qc-relay"]{background:#fff2dc;color:#8a5700}button,select,input{font:inherit;border:1px solid #d6dfda;border-radius:8px;padding:9px;background:white;color:#233630}button{cursor:pointer}button:disabled{opacity:.4}#statusbar{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:12px;background:white;border-radius:9px;padding:0 12px;pointer-events:none}#mapcontrols{position:absolute;right:12px;top:calc(85px + env(safe-area-inset-top));flex-direction:column;align-items:stretch}#mapcontrols button{box-shadow:0 2px 8px #0002}#zoomlevel{background:white;text-align:center;border-radius:6px}#settings,#loginpanel{position:absolute;z-index:5;background:#f7f9f8;top:calc(70px + env(safe-area-inset-top));right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));overflow:auto;border-radius:14px;padding:14px;box-shadow:0 5px 30px #0003}#loginpanel{width:min(850px,calc(100% - 24px));z-index:6;display:flex;flex-direction:column}#loginpanel[hidden],#settings[hidden],#framehost[hidden]{display:none}#framehost{flex:1;min-height:0}iframe{width:100%;height:100%;border:0;background:white}.panelhead{justify-content:space-between;position:sticky;top:0;background:#f7f9f8;z-index:1;padding:4px 0}section{background:white;border-radius:10px;padding:12px;margin:12px 0}h2{font-size:15px}section button{margin:4px 2px}section label{display:block;margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ef;padding:10px;font-size:12px}table{font-size:12px;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #ddd}#detail{position:absolute;bottom:calc(80px + env(safe-area-inset-bottom));left:12px;max-width:calc(100% - 24px);background:white;border-radius:12px;padding:12px;flex-direction:column;align-items:start;box-shadow:0 2px 12px #0002}#detail:empty{display:none}#detail img{max-height:180px;max-width:100%}#gallery img{max-width:100px}small{color:#52665d} @media(max-width:480px){header{gap:5px;padding:7px}header strong{font-size:17px}#sessionstate{font-size:10px}header select{max-width:105px;padding:6px}#mapcontrols{top:calc(75px + env(safe-area-inset-top))}#loginpanel{top:calc(65px + env(safe-area-inset-top))}}#map{touch-action:none}#mapcontrols button{width:44px;height:44px;padding:0;font-size:20px}#zoomlevel{display:none}#detail{z-index:4;bottom:calc(12px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 24px));max-height:70%;padding:0;overflow:hidden;gap:0} .browsehead{display:flex;align-items:center;gap:8px;padding:10px 12px;width:100%;border-bottom:1px solid #eee}.browsehead strong{flex:1}.browsebody{width:100%;overflow:auto;overscroll-behavior:contain;padding:12px;min-height:0}.photogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.photocell{padding:0;overflow:hidden;border:0;text-align:left;background:#eef2f0}.photocell img{width:100%;aspect-ratio:1;object-fit:cover;display:block;max-height:none!important}.photocell span{display:block;font-size:10px;padding:4px}.detailphoto{width:100%;object-fit:contain;max-height:45vh!important}.browseactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#layerpanel{position:absolute;right:65px;top:calc(85px + env(safe-area-inset-top));z-index:3;background:white;padding:8px;border-radius:12px;box-shadow:0 2px 12px #0002}#layerpanel button{display:block;width:100%;margin:4px 0;text-align:left}.mapthumb.maplibregl-marker{left:0;top:0;position:absolute}.mapthumb{width:52px;height:52px;padding:0;border:2px solid white;border-radius:10px;background:#176b78;box-shadow:0 2px 6px #0005;position:absolute;overflow:visible}.mapthumb img:not([src]){visibility:hidden}.mapthumb img{width:100%;height:100%;object-fit:cover;border-radius:8px}.mapthumb span{position:absolute;right:-6px;bottom:-5px;background:#176b78;color:white;border:1px solid white;border-radius:10px;padding:2px 5px;font-size:11px}input,select{font-size:16px}@media(max-width:480px){#detail{left:0;bottom:0;width:100%;max-width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}header select{font-size:16px}#layerpanel{top:calc(75px + env(safe-area-inset-top))}}.browsebody a{display:inline-block;padding:10px;margin:4px;border:1px solid #ddd;border-radius:8px} .detailphoto{max-width:100%} #datefilter{position:absolute;z-index:4;right:65px;top:calc(85px + env(safe-area-inset-top));width:min(280px,calc(100% - 90px));background:white;padding:12px;border-radius:12px;box-shadow:0 2px 12px #0003}#datefilter label{display:block;margin:8px 0}#datefilter input{width:100%;margin-top:4px}.detailmeta{display:block;width:100%;margin:10px 0;padding:10px;background:#f7f9f8;border-radius:10px}.metarow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #e5ebe7}.metarow span{color:#64736d;flex:0 0 90px}.metarow strong{font-weight:500;text-align:right;overflow-wrap:anywhere}.folderpath{padding:10px 0;display:grid;gap:6px}.folderpath div{overflow-wrap:anywhere;font-size:13px}.timeseek{display:grid;gap:8px;padding:10px;background:#f3f7f5;border-radius:10px;margin:8px 0}.timeseek input[type=range]{width:100%}.timeseek input[type=date]{width:100%}#detail [hidden]{display:none!important}.browsebody{min-width:0;max-width:100%;overflow-x:hidden}.browsehead strong{min-width:0;overflow-wrap:anywhere}.browsebody input,.browsebody button{max-width:100%;min-width:0}.browsebody.withrail{padding-right:44px}.timerail{position:absolute;right:6px;top:72px;bottom:18px;width:32px;display:flex;justify-content:center;align-items:center;touch-action:none}.timerail input{writing-mode:vertical-lr;direction:ltr;appearance:auto;width:24px;height:100%;padding:0;margin:0;touch-action:none;accent-color:#008b80}.timerail output{position:absolute;right:34px;top:0;white-space:nowrap;background:#176b78;color:white;padding:6px 9px;border-radius:8px;font-size:12px;pointer-events:none}.timerail:not(.seeking) output{opacity:.8}.viewercontrols{display:flex;justify-content:space-between;gap:8px}.detailphoto{touch-action:pan-y}.photocell img{height:auto;aspect-ratio:1;object-fit:cover}.photocell{min-width:0}.metarow strong{min-width:0}.folderpath{min-width:0} #datefilter{min-width:0;overflow:hidden;max-width:calc(100% - 78px)}#datefilter label,#datefilter input,#datefilter select{min-width:0;max-width:100%}#datefilter input[type=date]{display:block;width:100%;-webkit-appearance:none;appearance:none;min-height:44px}#datefilter input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}#settings input,#settings select{max-width:100%;min-width:0}.browsebody{flex:1 1 auto;min-height:0}.browsehead{flex:none}.timerail{bottom:calc(18px + env(safe-area-inset-bottom))}.liststatus{font-size:12px;color:#64736d;margin:5px 0;min-height:22px}.liststatus.busy{display:flex;align-items:center;justify-content:center;gap:9px;padding:18px 8px;color:#176b78}.loadspin{display:inline-block;width:17px;height:17px;border:2px solid #c9ded9;border-top-color:#008b80;border-radius:50%;animation:whatsomap-spin .75s linear infinite}@keyframes whatsomap-spin{to{transform:rotate(360deg)}}.browsebody h3{margin:10px 0 8px}.photocell span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timerail-date{position:absolute;top:-34px;right:-5px;width:42px;height:30px;padding:0!important;font-size:11px!important;border:1px solid #d9e2de;border-radius:8px;background:#fff;color:#176b78;box-shadow:0 1px 4px #0002}.timerail-date-input{position:absolute!important;top:-2px!important;right:40px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.liststatus.busy{position:sticky;top:0;z-index:5;min-height:66px;margin:0 0 10px;padding:14px;background:rgba(255,255,255,.96);border:1px solid #dce8e3;border-radius:12px;box-shadow:0 3px 12px #0002;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:10px}.liststatus.busy small{display:block;color:#64736d}.liststatus.busy strong{font-size:14px;font-weight:600}.timerail{z-index:6}
+
+/* Stable browsing panel: keep its geometry unchanged while a date seek replaces list content. */
+#detail.browsing{height:min(70dvh,760px);max-height:70dvh;display:flex;flex-direction:column}
+#detail.browsing .browsebody{flex:1 1 0;min-height:0}
+#detail.browsing .liststatus{flex:0 0 66px;min-height:66px;margin:0 0 10px;padding:14px 8px;display:flex;align-items:center;justify-content:center}
+#detail.browsing .liststatus:empty{visibility:hidden}
+#nasprogress{margin:8px 0;padding:10px;background:#f3f7f5;border-radius:9px}#nasprogress[hidden]{display:none}#nasprogresslabel{font-size:12px;color:#52665d;margin-bottom:6px}#nasprogresstrack{height:7px;background:#dce7e2;border-radius:99px;overflow:hidden}#nasprogressfill{height:100%;width:0;background:#008b80;transition:width .15s}#mobileload{position:absolute;z-index:4;left:12px;right:12px;top:calc(76px + env(safe-area-inset-top));padding:12px;background:#fff8e8;border:1px solid #e7c98b;border-radius:12px;box-shadow:0 2px 12px #0002}#mobileload[hidden]{display:none}#mobileload button{margin-top:8px;width:100%}
+/* ChiZMAP 0.4.0-0006: glass header, persistent connection state, stacked wordmark */
+header{background:linear-gradient(115deg,rgba(255,251,246,.78),rgba(248,239,229,.60));-webkit-backdrop-filter:blur(24px) saturate(1.55);backdrop-filter:blur(24px) saturate(1.55);border:1px solid rgba(255,255,255,.78);box-shadow:0 8px 28px rgba(67,47,35,.14),inset 0 1px 0 rgba(255,255,255,.9);gap:7px;min-width:0}
+.brandlockup{display:flex;flex:0 1 auto;min-width:54px;align-items:center}
+header .brandname{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;white-space:nowrap;line-height:1.02;letter-spacing:0!important;font-size:16px}
+header .brandname em{font-size:1em;font-weight:750;letter-spacing:.15px;color:var(--wm-accent-dark)}
+header .brandname span{font-size:.57em;font-weight:650;letter-spacing:.16em;color:var(--wm-muted);margin-top:3px}
+.space{margin-left:auto;flex:0 1 auto;min-width:0}
+#connectionstatus{display:flex;flex:0 1 auto;min-width:68px;max-width:116px;align-items:center;justify-content:center;gap:2px;padding:4px 6px;border:1px solid rgba(150,125,105,.22);border-radius:999px;background:rgba(255,255,255,.38);white-space:normal}
+#connectionmode,#sessionstate{display:inline-flex;align-items:center;justify-content:center;min-width:0;max-width:100%;font-size:9px;line-height:1.15;padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#settingsopen{flex:0 0 38px;width:38px;height:38px;padding:7px;border-radius:13px;background:rgba(255,255,255,.42);border-color:rgba(150,125,105,.24)}
+#settingsopen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#settings #brand-credit{position:static;display:flex;justify-content:center;align-items:baseline;gap:4px;width:max-content;max-width:100%;margin:22px auto 4px;padding:5px 9px;border:0;border-radius:0;background:transparent;color:rgba(73,56,47,.46);font-size:8px;letter-spacing:1.15px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+#settings #brand-credit strong{font-size:10px;color:rgba(150,80,57,.62);font-weight:650}
+@media(max-width:600px){
+ header{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));padding:6px 7px;gap:5px;border-radius:20px;background:linear-gradient(115deg,rgba(255,251,246,.70),rgba(248,239,229,.52));-webkit-backdrop-filter:blur(26px) saturate(1.65);backdrop-filter:blur(26px) saturate(1.65)}
+ .brandlockup{flex:0 1 auto;min-width:48px}
+ header .brandname{font-size:clamp(12px,3.7vw,15px)}
+ header .brandname span{font-size:.55em;margin-top:2px}
+ .space{flex:0 1 auto;min-width:0}
+ .space select{max-width:clamp(78px,23vw,104px);min-width:0;padding:6px 3px;font-size:14px}
+ #connectionstatus{display:flex;flex:0 1 92px;min-width:64px;max-width:100px;overflow:visible;flex-direction:column;gap:1px;padding:3px 4px}
+ #connectionmode{display:inline-flex!important;font-size:8px;line-height:1.1;padding:1px 2px}
+ #sessionstate{display:inline-flex!important;font-size:9px;line-height:1.1;padding:1px 2px}
+ #settingsopen{flex:0 0 36px;width:36px;height:36px;padding:6px}
+}
+@media(max-width:370px){
+ header{gap:3px;padding:5px}
+ .brandlockup{min-width:43px}
+ header .brandname{font-size:11.5px}
+ .space select{max-width:75px;font-size:13px}
+ #connectionstatus{min-width:58px;flex-basis:70px;padding:2px}
+ #connectionmode{font-size:7px!important}
+ #sessionstate{font-size:8px!important}
+ #settingsopen{flex-basis:34px;width:34px;height:34px}
+}
+
+ .chiz-attribution{background:#fff;color:#333;border-radius:8px;padding:4px 7px;max-width:min(75vw,600px);font-size:11px}.chiz-attribution a{color:inherit;text-decoration:underline}.chiz-attribution[hidden]{display:none}.chiz-attribution div{overflow-wrap:anywhere} </style>
+<style id="whatsomap-warm-glass-ui">
+:root{--wm-accent:#bd6848;--wm-accent-dark:#965039;--wm-ink:#49382f;--wm-muted:#83766e;--wm-paper:#fff9f2;--wm-line:rgba(112,83,65,.14);--wm-glass:rgba(255,250,244,.78)}
+body{color:var(--wm-ink);background:#eee7df}
+header,#statusbar,#mapcontrols button,#zoomlevel,#layerpanel,#datefilter,#detail,#settings,#loginpanel{border:1px solid rgba(255,255,255,.72);background:var(--wm-glass);-webkit-backdrop-filter:blur(22px) saturate(1.45);backdrop-filter:blur(22px) saturate(1.45);box-shadow:0 8px 30px rgba(67,47,35,.13),inset 0 1px 0 rgba(255,255,255,.85)}
+header{border-radius:22px;padding:9px 13px;gap:9px}
+header strong{color:var(--wm-ink);letter-spacing:-.8px}
+header em{color:var(--wm-accent)}
+#connectionstatus{display:flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;padding:4px 7px;border:1px solid var(--wm-line);border-radius:999px;background:rgba(255,255,255,.48);white-space:nowrap}
+#connectionmode,#sessionstate{display:inline-flex;align-items:center;font-size:11px;line-height:1.25;padding:3px 5px;border-radius:999px;white-space:nowrap}
+#connectionmode{background:transparent!important;color:var(--wm-muted)!important}
+#sessionstate{color:var(--wm-accent-dark)}
+#connectionmode[data-mode="qc-relay"]{color:#9a633d!important}
+#connectionmode[data-mode="qc-direct"]{color:#537b60!important}
+#connectionmode[data-mode="lan"]{color:#98704d!important}
+button,select,input{border:1px solid var(--wm-line);border-radius:12px;background:rgba(255,255,255,.82);color:var(--wm-ink)}
+button{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.96)}
+#settingsopen{border-radius:13px;background:rgba(255,255,255,.65);color:var(--wm-accent-dark)}
+#mapcontrols{align-items:flex-end;gap:9px;right:12px}
+#mapcontrols button{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:16px;padding:0;color:var(--wm-ink);background:rgba(255,250,244,.78)}
+#mapcontrols button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#mapcontrols button:hover{background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(67,47,35,.17)}
+#statusbar{border-radius:999px;color:var(--wm-ink);padding:8px 13px}
+#settings,#loginpanel{background:rgba(255,250,244,.91);border-radius:24px;padding:16px}
+.panelhead{background:rgba(255,250,244,.88);backdrop-filter:blur(18px)}
+section{border:1px solid rgba(112,83,65,.09);border-radius:17px;background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(67,47,35,.035)}
+section h2{color:var(--wm-accent-dark)}
+#detail{border-radius:20px}
+#datefilter,#layerpanel{border-radius:18px}
+#layerpanel button{text-align:left;border:0;background:transparent}
+#layerpanel button:hover{background:rgba(189,104,72,.1)}
+.mapthumb{border:2px solid rgba(255,255,255,.98);border-radius:13px;box-shadow:0 4px 14px rgba(52,38,29,.25)}
+.mapthumb span{background:var(--wm-accent-dark);border-color:#fff}
+.timerail input{accent-color:var(--wm-accent)}
+.timerail output{background:var(--wm-accent-dark)}
+.loadspin{border-color:#ead8ce;border-top-color:var(--wm-accent)}
+input:focus,select:focus,button:focus-visible{outline:2px solid rgba(189,104,72,.35);outline-offset:2px}
+#brand-credit{position:absolute;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1;font-size:9px;letter-spacing:1.15px;color:rgba(73,56,47,.58);pointer-events:none;text-shadow:0 1px 5px rgba(255,255,255,.9);white-space:nowrap}
+#brand-credit strong{font-size:10px;font-weight:650;letter-spacing:.5px;color:rgba(73,56,47,.76)}
+.brandname{display:flex;align-items:baseline;gap:7px;letter-spacing:0!important}
+.brandname em{font-size:.67em;font-weight:650;letter-spacing:.35px;color:var(--wm-accent-dark)}
+@media(max-width:480px){#brand-credit{right:12px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:8px}.brandname{gap:5px}.brandname em{font-size:.62em}}
+@media(max-width:480px){
+ header{border-radius:19px;padding:7px 8px;gap:5px}
+ header strong{font-size:17px}
+ #connectionstatus{gap:2px;padding:3px 4px}
+ #connectionmode,#sessionstate{font-size:9px;padding:3px}
+ #mapcontrols{right:10px;align-items:flex-end}
+ #mapcontrols button{width:43px;height:43px;border-radius:15px}
+}
+</style>
+
+<style id="chizmap-ui-040002">
+:root{--wm-accent:#bd6848;--wm-accent-dark:#965039;--wm-ink:#49382f;--wm-muted:#83766e;--wm-line:rgba(112,83,65,.14);--wm-glass:rgba(255,250,244,.78)}
+body{color:var(--wm-ink);background:#eee7df}
+header,#statusbar,#mapcontrols button,#zoomlevel,#layerpanel,#datefilter,#detail,#settings,#loginpanel{border:1px solid rgba(255,255,255,.72);background:var(--wm-glass);-webkit-backdrop-filter:blur(22px) saturate(1.45);backdrop-filter:blur(22px) saturate(1.45);box-shadow:0 8px 30px rgba(67,47,35,.13),inset 0 1px 0 rgba(255,255,255,.85)}
+header{border-radius:24px;padding:8px 12px;gap:10px;min-height:58px;background:linear-gradient(115deg,rgba(255,251,246,.80),rgba(248,239,229,.66));}
+.brandlockup{display:flex;align-items:center;gap:8px;min-width:0;flex:0 0 auto}
+header .brandname{color:var(--wm-ink);font-size:19px;letter-spacing:-.7px;line-height:1.1}
+header .brandname em{color:var(--wm-accent);font-weight:650}
+#settingsopen{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.48);color:var(--wm-accent-dark);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+#settingsopen svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#settingsopen:active{transform:scale(.96)}
+.space{margin-left:auto;min-width:0;font-size:0;white-space:nowrap}
+.space select{font-size:14px;max-width:150px;padding:8px 10px;background:rgba(255,255,255,.68)}
+#connectionstatus{display:flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;padding:4px 7px;border:1px solid var(--wm-line);border-radius:999px;background:rgba(255,255,255,.42);white-space:nowrap}
+#connectionmode,#sessionstate{display:inline-flex;align-items:center;font-size:10px;line-height:1.25;padding:3px 5px;border-radius:999px;white-space:nowrap}
+#connectionmode{background:transparent!important;color:var(--wm-muted)!important}
+#sessionstate{color:var(--wm-accent-dark)}
+#connectionmode[data-mode="qc-relay"]{color:#9a633d!important}#connectionmode[data-mode="qc-direct"]{color:#537b60!important}#connectionmode[data-mode="lan"]{color:#98704d!important}
+button,select,input{border-color:var(--wm-line);border-radius:12px;background:rgba(255,255,255,.82);color:var(--wm-ink)}
+button{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.97)}
+#mapcontrols{align-items:flex-end;gap:9px;right:12px}
+#mapcontrols button{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:16px;padding:0;color:var(--wm-ink);background:rgba(255,250,244,.78)}
+#mapcontrols button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#mapcontrols button:hover{background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(67,47,35,.17)}
+#statusbar{border-radius:999px;color:var(--wm-ink);padding:7px 13px}
+#settings,#loginpanel{background:rgba(255,250,244,.94);border-radius:24px;padding:16px;border:1px solid rgba(255,255,255,.78)}
+.panelhead{background:rgba(255,250,244,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+section{border:1px solid rgba(112,83,65,.09);border-radius:17px;background:rgba(255,255,255,.78);box-shadow:0 2px 10px rgba(67,47,35,.035)}
+section h2{color:var(--wm-accent-dark)}
+#detail{border-radius:20px}
+#datefilter,#layerpanel{border-radius:18px}
+#layerpanel button{text-align:left;border:0;background:transparent}
+#layerpanel button:hover{background:rgba(189,104,72,.1)}
+.mapthumb{border:2px solid rgba(255,255,255,.98);border-radius:13px;box-shadow:0 4px 14px rgba(52,38,29,.25)}
+.mapthumb span{background:var(--wm-accent-dark);border-color:#fff}
+.timerail input{accent-color:var(--wm-accent)}
+.timerail output{background:var(--wm-accent-dark)}
+.loadspin{border-color:#ead8ce;border-top-color:var(--wm-accent)}
+#brand-credit{position:absolute;z-index:1;right:14px;bottom:calc(34px + env(safe-area-inset-bottom));display:flex;align-items:baseline;gap:4px;padding:5px 8px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(255,250,244,.48);color:rgba(73,56,47,.56);font-size:8px;letter-spacing:1.25px;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#brand-credit strong{font-size:10px;font-weight:650;letter-spacing:.5px;color:rgba(150,80,57,.72)}
+/* Keep touch feedback quiet while preserving a visible keyboard focus indicator. */
+input:focus:not(:focus-visible),select:focus:not(:focus-visible),button:focus:not(:focus-visible),.timerail input:focus{outline:none;box-shadow:none}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid rgba(189,104,72,.42);outline-offset:2px}
+input[type=range]{accent-color:var(--wm-accent)}
+/* Timeline panel: compact on phones, progressively wider on desktop only. */
+#detail.browsing{height:min(70dvh,760px);max-height:calc(100dvh - env(safe-area-inset-top) - 12px);display:flex;flex-direction:column}
+#detail.browsing .browsebody{flex:1 1 0;min-height:0;overscroll-behavior:contain}
+#detail.browsing .timerail{top:72px;bottom:calc(16px + env(safe-area-inset-bottom));max-height:none}
+#detail.browsing .timerail input{height:100%;min-height:0;max-height:100%;outline:none}
+@media(min-width:900px){#detail.browsing{width:clamp(440px,36vw,620px);max-width:min(620px,calc(100% - 32px));height:min(78dvh,820px);max-height:calc(100dvh - 32px)}#detail.browsing .photogrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1500px){#detail.browsing{width:clamp(560px,34vw,720px);max-width:720px}#detail.browsing .photogrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));min-height:52px;padding:6px 8px;border-radius:20px;gap:6px;background:linear-gradient(115deg,rgba(255,251,246,.72),rgba(248,239,229,.56))}
+ .brandlockup{gap:5px}
+ header .brandname{font-size:clamp(14px,3.8vw,17px);letter-spacing:-.5px}
+ #settingsopen{width:34px;height:34px;flex-basis:34px;border-radius:11px}
+ .space select{max-width:clamp(86px,24vw,118px);font-size:13px;padding:7px 6px}
+ #connectionstatus{gap:1px;padding:2px 3px}
+ #connectionmode,#sessionstate{font-size:8px;padding:2px 3px}
+ #mapcontrols{right:9px;align-items:flex-end;gap:7px}
+ #mapcontrols button{width:42px;height:42px;border-radius:14px}
+ #detail.browsing{left:0;right:0;bottom:0;width:100%;max-width:100%;height:min(72dvh,620px);max-height:calc(100dvh - env(safe-area-inset-top) - 8px);border-radius:19px 19px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #detail.browsing .timerail{top:70px;bottom:calc(12px + env(safe-area-inset-bottom));width:30px;right:4px}
+ #detail.browsing .browsebody.withrail{padding-right:38px}
+ #brand-credit{right:9px;bottom:calc(32px + env(safe-area-inset-bottom));font-size:7px;padding:4px 6px}
+ #brand-credit strong{font-size:9px}
+}
+@media(max-width:370px){header{gap:4px}.brandlockup{gap:3px}header .brandname{font-size:13px}#connectionstatus{max-width:86px;overflow:hidden}.space select{max-width:78px;font-size:12px}.timerail output{right:30px;font-size:10px;padding:5px 6px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+
+<style id="chiz-menu-0003">
+#settings #common-settings button{margin:3px 4px 3px 0}#settings #common-settings #toggle{display:block;width:100%;margin:4px 0 9px;text-align:center;font-weight:600}#settings #toggle{display:block;width:100%;margin:4px 0 9px;text-align:center;font-weight:600}#settings #localstatus{font-size:12px;overflow-wrap:anywhere}#settings .settings-group{display:block;border:1px solid var(--wm-line);border-radius:17px;background:rgba(255,255,255,.78);margin:10px 0;padding:0 12px}#settings .settings-group>summary{cursor:pointer;list-style:none;padding:15px 2px;font-weight:650;color:var(--wm-accent-dark)}#settings .settings-group>summary::-webkit-details-marker{display:none}#settings .settings-group>summary:after{content:'+';float:right}#settings .settings-group[open]>summary:after{content:'−'}#settings .settings-group section{margin:8px 0}#settings section label{max-width:100%}#settings{overflow-y:auto;overscroll-behavior:contain}
+
+/* 0005: mobile viewport containment and rightmost menu */
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}main{max-width:100%;max-height:100%}header{min-width:0}#connectionstatus{overflow:hidden}#connectionmode,#sessionstate{min-width:0;overflow:hidden;text-overflow:ellipsis;display:block}#settingsopen{flex-shrink:0} @media(max-width:600px){header .brandname{font-size:clamp(12px,3.5vw,16px)}.brandname em{font-size:.62em}.space{flex-shrink:0}.space select{font-size:16px;max-width:110px;padding:6px 3px}#connectionstatus{flex:1 1 0;justify-content:flex-end}#connectionmode{display:inline-flex!important}#sessionstate{font-size:10px}#settings input:not([type=range]),#settings select,#loginpanel input{font-size:16px}#settings,#loginpanel{max-width:calc(100% - 16px);min-width:0}#framehost,iframe{min-width:0;max-width:100%}}
+</style>
+
+<style id="chizmap-unified-connection-status-0008">
+/* 0008: use the same two-line connection pill on desktop and mobile. */
+#connectionstatus{
+  display:flex!important;
+  flex:0 0 116px!important;
+  width:116px!important;
+  min-width:116px!important;
+  max-width:116px!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:1px!important;
+  padding:3px 6px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+}
+#connectionstatus #connectionmode,
+#connectionstatus #sessionstate{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  white-space:nowrap!important;
+  font-size:9px!important;
+  line-height:1.15!important;
+  padding:1px 2px!important;
+}
+@media(max-width:600px){
+  #connectionstatus{
+    flex:0 1 104px!important;
+    width:104px!important;
+    min-width:92px!important;
+    max-width:104px!important;
+  }
+}
+@media(max-width:370px){
+  #connectionstatus{
+    flex:0 1 88px!important;
+    width:88px!important;
+    min-width:82px!important;
+    max-width:88px!important;
+    padding:2px!important;
+  }
+  #connectionstatus #connectionmode{font-size:7.5px!important}
+  #connectionstatus #sessionstate{font-size:8px!important}
+}
+</style>
+
+<style id="chizmap-qc-layout-0021">
+/* Long QC URLs must not determine the intrinsic width of the settings panel. */
+#settings{overflow-x:hidden;min-width:0}
+#settings .settings-group,#settings section{min-width:0;max-width:100%}
+#connection-settings,#connection-state-line,#qc-recovery-log{min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;overflow-wrap:anywhere;word-break:break-word}
+#qc-recovery-log{white-space:pre-wrap}
+#connection-settings label,#connection-settings small{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#qc-first-entry{display:block;width:100%;min-width:0;max-width:100%;font-size:16px}
+#connection-settings button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+</style>
+</head><body><main><div id="map"></div><header><div class="brandlockup"><strong class="brandname"><em>ChiZMAP</em><span>芝士地图</span></strong></div><label class="space">照片空间 <select id="space"><option value="personal">个人空间</option><option value="shared">共享空间</option></select></label><span id="connectionstatus"><span id="connectionmode" data-mode="unknown" role="status" aria-label="当前连接方式">检测中</span><span id="sessionstate" role="status">连接中</span></span><button aria-label="打开菜单" id="settingsopen" title="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header><div id="statusbar"><p id="mapcount">有效 GPS 0 张</p></div><div id="mobileload" hidden><strong>检测到大型图库</strong><p id="mobileloadtext">移动设备暂不自动载入完整地图，以避免浏览器内存不足。</p><button id="mobileloadconfirm">仍然加载完整地图</button></div><aside hidden="" id="settings">
+<div class="panelhead"><strong>设置</strong><button id="settingsclose">关闭</button></div>
+<section id="common-settings">
+<h2>常用功能</h2>
+<button disabled="" id="toggle">打开原生 Photos</button>
+<button disabled="" id="increment">更新索引</button>
+<button disabled="" id="reconcile">ID 对账预览（只读）</button>
+<button disabled="" id="nassave">保存当前索引</button>
+<button disabled="" id="nasload">恢复最近索引</button>
+<p id="localstatus" role="status">正在检查本地 IndexedDB…</p>
+<div hidden="" id="nasprogress" role="status"><div id="nasprogresslabel">等待恢复</div><div id="nasprogresstrack"><div id="nasprogressfill"></div></div></div>
+</section>
+<details class="settings-group" id="connection-scan" open>
+<summary>连接与扫描</summary>
+<section>
+<button id="init">重新连接</button>
+<button disabled="" id="read">重新扫描</button>
+<label>本轮扫描量 <select id="budget"><option value="1000">1000 条</option><option value="10000">10000 条</option><option value="1000000">全量（最多百万条）</option></select></label>
+<button disabled="" id="more">继续扫描</button>
+<button disabled="" id="stop">停止扫描</button>
+<button id="clear">清除本页并断开</button>
+<pre id="log" role="status">等待初始化</pre>
+<small>如需登录，请在原生 Photos 页面完成登录，再重连。框架就绪不等于已认证。空间由 PhotoMap 独立选择；缩略图需要原生会话至少加载过一张图片。</small>
+</section>
+</details>
+<details class="settings-group" id="nas-settings">
+<summary>NAS 索引与本地缓存</summary>
+<section>
+<p>NAS 快照保存在当前登录用户的 /home/PhotoMap 中，个人/共享空间分别保存；浏览器 IndexedDB 保存可重建的完整元数据副本。</p>
+<pre id="naslog" role="status">Photos 就绪后可保存或恢复</pre>
+<button disabled="" id="localrestore">从本地缓存恢复</button>
+<small>ID 对账预览会只读枚举当前空间并比较本地 ID，不写入 IndexedDB、不删除记录；大图库可能持续数十分钟，可随时停止。启动优先读取当前浏览器本地索引；NAS 快照不会自动下载或恢复，以免阻塞空间切换。需要恢复时请手动执行。快照包含全部照片元数据（含无 GPS 照片），不包含原始媒体。旧版 GPS-only 快照保留不动。每个浏览器有独立 IndexedDB。</small>
+</section>
+</details>
+<details class="settings-group" id="basemap-settings">
+<summary>底图与密钥</summary>
+<section>
+<label>底图 <select id="basemap"><option value="av">ArcGIS OSM 矢量</option><option value="ofm">OpenFreeMap</option><option value="tv">天地图矢量</option><option value="ar">ArcGIS OSM 栅格</option><option value="ai">ArcGIS 卫星影像</option><option value="ti">天地图卫星</option><option value="grid">无底图</option></select></label>
+<label>ArcGIS Key <input autocomplete="off" id="ak" placeholder="保存在本设备" spellcheck="false" type="password"/></label>
+<label>天地图 Key <input autocomplete="off" id="tdtkey" placeholder="保存在本设备" spellcheck="false" type="password"/></label>
+<button id="applykey">保存 Key</button><button id="clearkeys">清除本设备 Key</button>
+<p id="tilestatus" role="status"></p>
+<small>启用在线底图会向地图服务发送 IP 和浏览区域瓦片坐标。</small>
+<small><span id="attribution">无底图 · WGS84 坐标网格</span></small>
+</section>
+</details>
+<details class="settings-group" id="advanced-settings">
+<summary>高级维护与调试</summary>
+<section><h2>GPS 调试</h2><p id="count">尚未读取</p><div style="overflow:auto"><table><thead><tr><th>ID</th><th>文件名</th><th>纬度</th><th>经度</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section><h2>缩略图调试</h2><button disabled="" id="thumb">加载前 5 张可用缩略图</button><p id="thumbstatus" role="status"></p><div id="gallery"></div></section>
+</details>
+<div id="brand-credit" aria-label="Powered by 城芝士"><span>POWERED BY</span> <strong>城芝士</strong></div>
+</aside><div hidden="" id="loginpanel"><div class="panelhead"><strong>Photos 会话</strong><button id="logincheck">检查登录</button><button id="loginclose">关闭</button></div><div hidden="" id="framehost"></div></div><div id="mapcontrols"><button id="datefilteropen" aria-label="时间筛选"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></button><button id="layersopen" aria-label="底图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></button><button id="timelineopen" aria-label="时间线"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button id="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="minus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="fit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><span id="zoomlevel"></span></div><div id="datefilter" hidden><strong>地图时间筛选</strong><label>快速选择年份 <select id="dateyear"><option value="">自定义日期</option></select></label><label>开始日期 <input id="datefrom" type="date"/></label><label>结束日期 <input id="dateto" type="date"/></label><div><button id="dateapply">应用</button><button id="datereset">清除筛选</button></div><small id="datehint"></small></div><div id="layerpanel" hidden></div><div id="detail"></div></main><script src="maplibre-gl-csp.js"></script><script src="local-index.js?v=040019"></script><script src="diff-engine.js?v=040019"></script><script src="probe.js?v=040019"></script><script src="browse.js?v=0318a"></script><script src="map.js?v=040012"></script><script src="nas-probe.js?v=040019"></script><script src="experience.js?v=0320a"></script><script src="connection-mode.js?v=040020"></script></body></html>
