@@ -46,7 +46,9 @@ Screenshots from 1.0.0. Some thumbnails are obscured for privacy. Map data © [O
 
 **The author successfully loaded the full map for each space on both an iPhone 16 Pro Max and a standard iPhone 13.** The test library contained 466,503 media records across personal (82,969) and shared (383,534) spaces. Spaces load separately. The map plots items with valid GPS coordinates without downloading all the originals.
 
-**50,000 GPS records is a warning threshold, not a limit.** Above that count in the selected space, automatic loading pauses on mobile. Tap **仍然加载完整地图** (Load full map anyway) to continue. Results can vary with available memory and browser. See page 23 of the guide for scan and migration timings.
+**50,000 GPS records is a warning threshold, not a limit.** Above that count in the selected space, automatic loading pauses on mobile. Tap **仍然加载完整地图** (Load full map anyway) to continue. Results can vary with available memory and browser.
+
+**The first full scan and index build** took **8 minutes** for the personal space (82,969 items) and **about 30 minutes** for the shared space (383,534 items) on a DS920+ with 4 GB of RAM running DSM 7.2.1. See page 23 of the guide for migration and update timings.
 
 ## DSM compatibility
 
