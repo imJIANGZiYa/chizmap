@@ -4,19 +4,19 @@
 
 [简体中文](../README.md) | **English**
 
-[Repository](https://github.com/imJIANGZiYa/chizmap) · [Download SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.0/ChiZMAP-1.0.0.spk) · [Releases](https://github.com/imJIANGZiYa/chizmap/releases)
+[Repository](https://github.com/imJIANGZiYa/chizmap) · [Releases and SPK](https://github.com/imJIANGZiYa/chizmap/releases)
 
-**User guide (PDF)**　[English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf) · [简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf)
+**1.0.0 user guide (PDF)**　[English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf) · [简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf)
 
 [Changelog and migration](en/CHANGELOG.md) · [Shared devices and cleanup](en/PRIVACY.md)
 
 [Developer notes · Why I built ChiZMAP](en/PROJECT_STORY.md)
 
-**1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
+**1.0.1** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
 
 **imJIANGZiYa&城芝士** · [Project attribution](../NOTICE)
 
-Find photos by location and follow a trip through time. ChiZMAP uses your existing Synology Photos session, reads only media available to your account and leaves originals unchanged.
+Find photos by location and follow a trip through time. ChiZMAP uses your existing Synology Photos session, requests media using the active account’s permissions and leaves originals unchanged.
 
 [iPhone tests](#iphone-tests-with-a-large-library) · [Android test](#android-handheld-test) · [DSM compatibility](#dsm-compatibility) · [Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
 
@@ -66,15 +66,15 @@ Include your NAS model, full DSM build number, Synology Photos version, browser 
 
 ## Installation
 
-The repository provides the PDF guides separately from the 1.0.0 SPK. Pages 21–25 cover upgrades, permissions, performance observations, troubleshooting and removal.
+The separate 1.0.0 PDF guides remain useful for general operation. For opening 1.0.1, follow this section. Pages 21–25 cover upgrades, permissions, performance observations, troubleshooting and removal.
 
-DSM build `1.0.0-0001` keeps the package ID and entry path from 0.4.0-0021. The Chinese labels below match the app.
+DSM build `1.0.1-0001` keeps the package ID and map path from 1.0.0. The Chinese labels below match the app.
 
 1. **Start Synology Photos.** Install it in Package Center and verify that you can browse the personal or shared space you need.
 2. **Configure the Photos alias.** In DSM, open Control Panel → Login Portal → Applications → Synology Photos. Enable the custom alias, enter `photo` and save. The `/photo` path opens Photos. ChiZMAP uses a separate path.
 3. **For QuickConnect access**, enable QuickConnect and allow Synology Photos in the advanced external access settings. LAN access works without QuickConnect.
-4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.0.spk` from the release.
-5. **Open ChiZMAP** from the DSM menu or use the path below. Sign in to Photos in the same browser first, then return to ChiZMAP and check the session.
+4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.1.spk` from the release.
+5. **Open ChiZMAP.** On the LAN, the 1.0.1 Open button in DSM Package Center opens the complete map URL on the current NAS. You can also use the full URL below for your connection mode. Sign in to Photos in the same browser first, then return to ChiZMAP and check the session.
 
 **The full ChiZMAP URL path** is `/webman/3rdparty/PhotoMapBeta/index.html`. Here are example URLs for three connection modes.
 
@@ -84,13 +84,17 @@ DSM build `1.0.0-0001` keeps the package ID and entry path from 0.4.0-0021. The 
 
 Replace the example host with the actual NAS address or QuickConnect hostname. The relay node `cn4` is illustrative. Actual nodes vary by account, region and negotiation. For remote access, use a trusted HTTPS entry. Avoid opening extra public ports or enabling UPnP for ChiZMAP.
 
-### Exception if DSM shows Page not found
+### Earlier releases and Page not found
 
-If the DSM menu opens a Page not found screen, use the complete URL above for your connection mode, with your actual NAS address or QuickConnect hostname. See the screenshot on [page 8 of the English guide](manuals/ChiZMAP-1.0.0-en.pdf#page=8).
+If the DSM menu in 1.0.0 opens a Page not found screen, use the complete URL above for your connection mode, with your actual NAS address or QuickConnect hostname. See the screenshot on [page 8 of the English guide](manuals/ChiZMAP-1.0.0-en.pdf#page=8).
 
 ## First scan
 
 Test 1,000 items first. Check the account and space, select the full scan size and choose **重新扫描** (Rescan). For subsequent updates, use **更新索引** (update index). After upgrading or restoring an index without a cursor, the first update reconciles basic fields and establishes a cursor.
+
+### P1 open issue — DSM account switching and local index isolation
+
+In an on-device test using one browser profile and NAS address, the next account could still see the previous account’s cached GPS clusters, filenames, capture times and some media attributes. The previous account’s thumbnails failed to load. This issue concerns the local cache. Synology Photos still grants access to originals through the active session. Use a separate browser profile for each account. If you must share a profile, clear ChiZMAP’s local index and related site data before switching. [Test details and cleanup steps](en/PRIVACY.md)
 
 ### Before switching devices or accounts
 
@@ -161,7 +165,7 @@ Use Python 3.9+ for packaging and Node.js for tests. Run from the repository roo
 
 ```bash
 python3 build-spk.py --check
-python3 build-spk.py ./ChiZMAP-1.0.0.spk
+python3 build-spk.py ./ChiZMAP-1.0.1.spk
 node tests/smoke.cjs
 node tests/connection-mode.test.cjs
 node tests/map-security.test.cjs

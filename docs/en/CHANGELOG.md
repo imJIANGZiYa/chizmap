@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 1.0.1
+
+- Open in DSM Package Center uses the complete site-root path `/webman/3rdparty/PhotoMapBeta/index.html` on the current LAN NAS origin.
+- The package ID, app ID and index format carry over from 1.0.0. DSM build is `1.0.1-0001`.
+- Local index isolation when switching DSM accounts is a near-term P1. The on-device result and workaround are documented. [Privacy and data](PRIVACY.md)
+
 ## Documentation revision for 1.0.0
 
 - Pages 21–25 cover upgrades, permissions, one home library, troubleshooting and removal. Page 8 lists the full entry path, three connection examples and the Page not found exception. Page 10 explains what Cancel means at the cursor prompt.

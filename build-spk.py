@@ -31,7 +31,7 @@ def read_source():
     if json.loads(privilege) != {"defaults": {"run-as": "package"}}:
         raise ValueError("The package must use the unprivileged package account")
     config = json.loads((ROOT / "ui" / "config").read_bytes())[".url"]
-    if set(config) != {APP} or config[APP]["url"] != f"3rdparty/{PACKAGE}/index.html":
+    if set(config) != {APP} or config[APP]["url"] != f"/webman/3rdparty/{PACKAGE}/index.html":
         raise ValueError("DSM application entry does not match the package identity")
     files = {}
     for source in sorted((ROOT / "ui").rglob("*")):

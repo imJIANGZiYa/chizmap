@@ -1,1 +1,1 @@
-{".url": {"com.photomap.Beta": {"type": "url", "title": "芝士地图 ChiZMAP", "desc": "Personal photo atlas", "icon": "images/icon_{0}.png", "url": "3rdparty/PhotoMapBeta/index.html", "allUsers": false}}}
+{".url": {"com.photomap.Beta": {"type": "url", "title": "芝士地图 ChiZMAP", "desc": "Personal photo atlas", "icon": "images/icon_{0}.png", "url": "/webman/3rdparty/PhotoMapBeta/index.html", "allUsers": false}}}

@@ -110,15 +110,15 @@ async function run() {
   const info = fs.readFileSync(path.join(ui, '../INFO'), 'utf8');
   const config = JSON.parse(fs.readFileSync(path.join(ui, 'config'), 'utf8'));
   assert.ok(info.includes('package="PhotoMapBeta"'));
-  assert.ok(info.includes('version="1.0.0-0001"'));
+  assert.ok(info.includes('version="1.0.1-0001"'));
   assert.ok(info.includes('maintainer="城芝士"'));
-  assert.ok(html.includes('rel="manifest" href="manifest.webmanifest?v=1.0.0"'));
+  assert.ok(html.includes('rel="manifest" href="manifest.webmanifest?v=1.0.1"'));
   assert.ok(html.includes('rel="apple-touch-icon"'));
   assert.ok(html.indexOf('id="brand-credit"') > html.indexOf('<aside hidden="" id="settings">'), 'Brand credit belongs inside settings');
   assert.ok(!/max-width:600px\)[^{]*\{[^}]*#connectionmode\s*\{\s*display:\s*none/i.test(html), 'Connection mode must remain visible on mobile');
   assert.ok(html.includes('ChiZMAP</em><span>芝士地图</span>'), 'English brand must be stacked above Chinese');
   assert.ok(info.includes('dsmappname="com.photomap.Beta"'));
-  assert.equal(config['.url']['com.photomap.Beta'].url, '3rdparty/PhotoMapBeta/index.html');
+  assert.equal(config['.url']['com.photomap.Beta'].url, '/webman/3rdparty/PhotoMapBeta/index.html');
   console.log('ChiZMAP smoke: script order, mixed/relationship-only batches, safety refusal, old index, bootstrap and package identity passed');
 }
 module.exports = run().catch(error => { console.error(error); process.exitCode = 1; });

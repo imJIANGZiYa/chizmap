@@ -27,6 +27,14 @@ Within one browser profile and origin (scheme, host and port), `whatsomap-index`
 - Skip a restore if the source is unclear. Cancel at the cursor prompt still imports metadata. Legacy snapshots may have no prompt.
 - Read-only ID preview compares visible and local IDs without changing records or advancing sync. Reduced access can explain differences. Exported JSON contains sample IDs. Redact it before sharing.
 
+### P1 open issue — DSM account switching and local index isolation
+
+In an on-device test using the same browser profile and NAS address, account B signed out and account A signed in. The browser still displayed cached GPS clusters from account B. Filenames, capture times and some other indexed media attributes remained readable. B’s thumbnails failed to load in A’s session.
+
+ChiZMAP’s IndexedDB keys use the space and photo ID without a DSM user identifier. Anyone switching accounts in a shared browser profile may see locations, filenames, capture times and other data cached by the previous account. The observation concerns browser storage. Synology Photos still authorizes media requests through the active session, and the test showed no access to B’s original photos from A.
+
+**Workaround** — Use a separate browser profile for each DSM account. If you must share a profile, clear ChiZMAP’s local index and related site data for that NAS origin before switching accounts. See the cleanup steps below. Avoid alternating between DSM accounts in one browser profile until account isolation is available.
+
 ## Uninstall and optional cleanup
 
 Skip cleanup when upgrading. Stop writes and keep a trusted copy of anything you need first. **Deleting the database removes both spaces for that origin.** Without a snapshot you will need to scan again.
