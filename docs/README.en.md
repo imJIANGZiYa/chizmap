@@ -18,7 +18,7 @@
 
 Find photos by location and follow a trip through time. ChiZMAP uses your existing Synology Photos session, reads only media available to your account and leaves originals unchanged.
 
-[iPhone tests](#iphone-tests-with-a-large-library) · [DSM compatibility](#dsm-compatibility) · [Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
+[iPhone tests](#iphone-tests-with-a-large-library) · [Android test](#android-handheld-test) · [DSM compatibility](#dsm-compatibility) · [Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
 
 ## Features
 
@@ -51,6 +51,10 @@ Screenshots from 1.0.0. Some thumbnails are obscured for privacy. Map data © [O
 **50,000 GPS records is a warning threshold, not a limit.** Above that count in the selected space, automatic loading pauses on mobile. Tap **仍然加载完整地图** (Load full map anyway) to continue. Results can vary with available memory and browser.
 
 **The first full scan and index build** took **8 minutes** for the personal space (82,969 items) and **about 30 minutes** for the shared space (383,534 items) on a DS920+ with 4 GB of RAM running DSM 7.2.1. See page 23 of the guide for migration and update timings.
+
+## Android handheld test
+
+We tested an AYANEO Pocket AIR Mini (Helio G90T, 2 GB RAM, 4.2-inch 4:3 display) using Chrome on Android over LAN. With about 50,000 photos in the personal space, the map remained pannable at world view. The shared-space map loaded **135,496 geotagged photo records** and displayed its clusters and thumbnails. Zooming out to world view caused a crash. Some timeline controls were also clipped in landscape. [Full results and redacted photos](en/ANDROID_HANDHELD.md)
 
 ## DSM compatibility
 
