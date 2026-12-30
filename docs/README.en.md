@@ -4,7 +4,7 @@
 
 [简体中文](../README.md) | **English**
 
-[Repository](https://github.com/imJIANGZiYa/chizmap) · [Releases and SPK](https://github.com/imJIANGZiYa/chizmap/releases)
+[Repository](https://github.com/imJIANGZiYa/chizmap) · [Download 1.0.1 SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/ChiZMAP-1.0.1-0002.spk) · [Source ZIP](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/ChiZMAP-1.0.1-0002-source.zip) · [SHA-256 checksums](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/SHA256SUMS.txt) · [Release notes](https://github.com/imJIANGZiYa/chizmap/releases/tag/v1.0.1)
 
 **1.0.0 user guide (PDF)**　[English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf) · [简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf)
 
@@ -73,7 +73,7 @@ DSM build `1.0.1-0002` keeps the package ID and map path from 1.0.0. The Chinese
 1. **Start Synology Photos.** Install it in Package Center and verify that you can browse the personal or shared space you need.
 2. **Configure the Photos alias.** In DSM, open Control Panel → Login Portal → Applications → Synology Photos. Enable the custom alias, enter `photo` and save. The `/photo` path opens Photos. ChiZMAP uses a separate path.
 3. **For QuickConnect access**, enable QuickConnect and allow Synology Photos in the advanced external access settings. LAN access works without QuickConnect.
-4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.1.spk` from the release.
+4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.1-0002.spk` from the release.
 5. **Open ChiZMAP.** On the LAN, the 1.0.1 Open button in DSM Package Center opens the complete map URL on the current NAS. You can also use the full URL below for your connection mode. Sign in to Photos in the same browser first, then return to ChiZMAP and check the session.
 
 **The full ChiZMAP URL path** is `/webman/3rdparty/PhotoMapBeta/index.html`. Here are example URLs for three connection modes.

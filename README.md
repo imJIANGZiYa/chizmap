@@ -4,7 +4,7 @@
 
 **简体中文** | [English](docs/README.en.md)
 
-[项目主页](https://github.com/imJIANGZiYa/chizmap) · [发布页与安装包](https://github.com/imJIANGZiYa/chizmap/releases)
+[项目主页](https://github.com/imJIANGZiYa/chizmap) · [下载 1.0.1 SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/ChiZMAP-1.0.1-0002.spk) · [源码 ZIP](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/ChiZMAP-1.0.1-0002-source.zip) · [SHA-256 校验](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/SHA256SUMS.txt) · [发布说明](https://github.com/imJIANGZiYa/chizmap/releases/tag/v1.0.1)
 
 **1.0.0 用户手册（PDF）**　[简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf) · [English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf)
 
@@ -74,7 +74,7 @@ AYANEO Pocket AIR Mini（Helio G90T、2 GB 内存、4.2 英寸 4:3 屏幕）通�
 1. **确认 Synology Photos 正常运行。** 在套件中心安装并启动 Synology Photos，确认当前账号能够正常浏览所需的个人空间或共享空间。
 2. **设置 Photos 的 `/photo` 别名。** DSM「控制面板 → 登录门户 → 应用程序 → Synology Photos」中启用自定义别名，填写 `photo` 并保存。`/photo` 是 Synology Photos 原生服务入口，不是 ChiZMAP 地图页面地址。
 3. **（通过 QuickConnect 访问时）启用 QuickConnect。** 确认 QuickConnect 已启用，并在外部访问高级设置中允许 Synology Photos 通过 QuickConnect 访问。LAN 局域网访问不依赖 QuickConnect。
-4. **手动安装 ChiZMAP SPK。** 在 DSM 套件中心选择「手动安装」，上传正式发布页提供的 `ChiZMAP-1.0.1.spk`，并按提示完成安装。
+4. **手动安装 ChiZMAP SPK。** 在 DSM 套件中心选择「手动安装」，上传本页提供的 `ChiZMAP-1.0.1-0002.spk`，并按提示完成安装。
 5. **打开 ChiZMAP。** 在局域网安装 1.0.1 后，从 DSM 套件中心点击「打开」即可进入当前 NAS 的完整 ChiZMAP 地址。也可以直接访问下方对应的完整网址。首次使用先在同一浏览器打开 Synology Photos 并完成登录，再回到 ChiZMAP 检查会话。
 
 **ChiZMAP 的完整网址后缀**是 `/webman/3rdparty/PhotoMapBeta/index.html`。以下是三种连接状态的示例网址。
