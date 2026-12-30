@@ -8,13 +8,15 @@
 
 **用户手册（PDF）**　[简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf) · [English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf)
 
+[更新记录与迁移](CHANGELOG.md) · [共用设备与卸载清理](docs/zh-CN/PRIVACY.md)
+
 **1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](docs/zh-CN/LICENSE.md)
 
 **imJIANGZiYa&城芝士** · [项目署名](NOTICE)
 
 在地图上找回拍摄地点，沿着时间线浏览旅行和日常。ChiZMAP 使用当前 Synology Photos 会话，只读取账号有权访问的媒体，不修改原始照片。
 
-[安装](#安装) · [底图与密钥](#底图与密钥) · [开发与封装](#开发与封装) · [隐私](docs/zh-CN/PRIVACY.md) · [安全](docs/zh-CN/SECURITY_REVIEW.md) · [第三方声明](docs/zh-CN/THIRD_PARTY_NOTICES.md)
+[DSM 兼容性](#dsm-兼容性) · [安装](#安装) · [底图与密钥](#底图与密钥) · [开发与封装](#开发与封装) · [隐私](docs/zh-CN/PRIVACY.md) · [安全](docs/zh-CN/SECURITY_REVIEW.md) · [第三方声明](docs/zh-CN/THIRD_PARTY_NOTICES.md)
 
 ## 功能
 
@@ -41,7 +43,17 @@
 
 截图来自 1.0.0，部分缩略图已打码。地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright) · © [天地图](https://www.tianditu.gov.cn/)。
 
+## DSM 兼容性
+
+**ChiZMAP 1.0.0 已在 DSM 7.2.2 上测试通过。** DSM 7.3 和 7.4 的兼容性正在测试中。
+
+如果你的 NAS 正在运行 DSM 7.3 或 7.4，欢迎试用并到 [GitHub Issues](https://github.com/imJIANGZiYa/chizmap/issues) 分享结果。即使没有遇到问题，也欢迎告诉我们哪些功能在你的设备上运行正常，例如安装、登录、扫描、查看缩略图和更新索引。
+
+请注明 NAS 型号、DSM 完整版本号、Synology Photos 版本、浏览器和实际测试的功能。遇到异常时，请附上复现步骤和错误提示，分享前遮盖 NAS 地址、QuickConnect ID、账号、令牌和私人照片。
+
 ## 安装
+
+PDF 手册由仓库单独提供，不在 1.0.0 安装包中。第 21–25 页依次介绍升级、权限、实测、排错和卸载。
 
 DSM 内部版本为 `1.0.0-0001`，沿用 0.4.0-0021 的套件 ID 和访问路径。
 
@@ -51,7 +63,7 @@ DSM 内部版本为 `1.0.0-0001`，沿用 0.4.0-0021 的套件 ID 和访问路�
 4. **手动安装 ChiZMAP SPK。** 在 DSM 套件中心选择「手动安装」，上传正式发布页提供的 `ChiZMAP-1.0.0.spk`，并按提示完成安装。
 5. **打开 ChiZMAP。** 安装后可从 DSM 菜单打开 ChiZMAP，也可使用下方套件页面路径直接访问。首次使用先在同一浏览器打开 Synology Photos 并完成登录，再回到 ChiZMAP 检查会话。
 
-**手动补上 `/webman/`。** 从 DSM 菜单打开后，在地址栏将 `/3rdparty/` 改为 `/webman/3rdparty/`，保留原来的域名和端口，再按回车。地址中只保留一个 `/webman/`。完整路径如下。
+**1.0.0 已知入口问题：手动补上 `/webman/`。** 从 DSM 菜单打开后，在地址栏将 `/3rdparty/` 改为 `/webman/3rdparty/`，保留原来的域名和端口，再按回车。地址中只保留一个 `/webman/`。建议收藏修正后的地址。路径中的 `PhotoMapBeta` 是保留的套件 ID。
 
 `/webman/3rdparty/PhotoMapBeta/index.html`
 
@@ -65,13 +77,19 @@ QC Relay 示例中的 `cn4` 仅用于说明区域节点形式，不代表所有�
 
 ## 首次建立索引
 
-首次使用时选择「重新扫描」，等待扫描完成。之后使用「更新索引」执行增量更新。升级或恢复没有游标的旧索引后，首次更新会校正基础字段并建立游标。
+第一次使用建议先试扫 1,000 条，确认账号和空间后，再选全量并点「重新扫描」。之后使用「更新索引」执行增量更新。升级或恢复没有游标的旧索引后，首次更新会校正基础字段并建立游标。
+
+### 换账号或设备前
+
+**一个 DSM 账号使用一个独立的浏览器配置。** 同一来源下，本地索引区分个人与共享空间，未按账号分库。退出 Photos 或断开页面后，旧索引可能仍可见。切换账号或权限收窄时，请在独立配置中重新扫描。
+
+恢复前先核对 NAS、账号、空间和可见范围。不一致或不确定时不要开始恢复。**游标确认框的「取消」仍会导入照片索引**，仅放弃同步位置。只读 ID 对账发现缺失，可能是权限变化，不能据此断定照片已删除。
 
 ## 增量更新
 
 - 每个空间分别建立游标。日常只同步变更，零变化不重载地图；旧快照首次更新可能耗时较长。
 - 遇到无法明确处理的事件可选择直接完整重建，旧索引在新任务成功前保留。
-- GPS 单独变更、GPS 清空不作为本轮支持范围；普通刷新仍保留有效坐标。新快照允许包含游标，恢复时须确认同 NAS、账号和可见范围。如不确认仅恢复索引，下次轻量迁移。
+- GPS 单独变更、GPS 清空不作为本轮支持范围；普通刷新仍保留有效坐标。
 - 收到变更通知时，Synology Photos 返回的详情仍可能是旧值。
 
 ## 底图与密钥
@@ -120,6 +138,9 @@ QC Relay 示例中的 `cn4` 仅用于说明区域节点形式，不代表所有�
 - QC Direct 表示 QuickConnect 建立了直连，不等同于局域网连接；实际连接方式以当前入口及 NAS/客户端状态为准。
 
 ## 已知限制
+
+- 作者在 DS920+（4 GB，DSM 7.2.1）上记录了两空间合计 466,503 条媒体记录，包含无定位项目。不同测试轮次的耗时和限制见手册第 23 页。单空间超过 50,000 条 GPS 记录时，移动端暂停自动加载完整地图。
+- 1.0.0 未完成独立的全面安全审计。升级 DSM 或 Photos 后先核对可见范围，用独立配置试扫并测试缩略图、日期和增量更新。遇到异常先暂停写入，保留快照。
 
 - 部分缩略图需要先在原生 Synology Photos 中打开对应文件夹或图片，Photos 会话加载缩略图后，ChiZMAP 才能取得可用缩略图。
 - Photos 可能在 GPS 清空后继续返回旧坐标；在服务端索引未更新前，ChiZMAP 无法可靠确认清空。

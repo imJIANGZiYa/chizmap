@@ -8,13 +8,15 @@
 
 **User guide (PDF)**　[English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf) · [简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf)
 
+[Changelog and migration](en/CHANGELOG.md) · [Shared devices and cleanup](en/PRIVACY.md)
+
 **1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
 
 **imJIANGZiYa&城芝士** · [Project attribution](../NOTICE)
 
 Find photos by location and follow a trip through time. ChiZMAP uses your existing Synology Photos session, reads only media available to your account and leaves originals unchanged.
 
-[Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
+[DSM compatibility](#dsm-compatibility) · [Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
 
 ## Features
 
@@ -40,7 +42,17 @@ Find photos by location and follow a trip through time. ChiZMAP uses your existi
 
 Screenshots from 1.0.0. Some thumbnails are obscured for privacy. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · © [Tianditu](https://www.tianditu.gov.cn/).
 
+## DSM compatibility
+
+**ChiZMAP 1.0.0 passed testing on DSM 7.2.2.** Testing is underway on DSM 7.3 and 7.4.
+
+If you already run DSM 7.3 or 7.4, please try ChiZMAP and share your results in [GitHub Issues](https://github.com/imJIANGZiYa/chizmap/issues). Reports of successful installs, sign-ins, scans, thumbnail loading and index updates are just as welcome as bug reports.
+
+Include your NAS model, full DSM build number, Synology Photos version, browser and the features you tried. If something fails, include steps to reproduce it and the error message. Redact NAS addresses, QuickConnect IDs, account details, tokens and private photos before sharing.
+
 ## Installation
+
+The repository provides the PDF guides separately from the 1.0.0 SPK. Pages 21–25 cover upgrades, permissions, performance observations, troubleshooting and removal.
 
 DSM build `1.0.0-0001` keeps the package ID and entry path from 0.4.0-0021. The Chinese labels below match the app.
 
@@ -50,7 +62,7 @@ DSM build `1.0.0-0001` keeps the package ID and entry path from 0.4.0-0021. The 
 4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.0.spk` from the release.
 5. **Open ChiZMAP** from the DSM menu or use the path below. Sign in to Photos in the same browser first, then return to ChiZMAP and check the session.
 
-**Add `/webman/` manually.** After opening ChiZMAP from the DSM menu, replace `/3rdparty/` with `/webman/3rdparty/` in the address bar and press Enter. Keep the existing host and port. Include `/webman/` only once. Replace the example host with the address shown by DSM or QuickConnect.
+**Known 1.0.0 menu issue. Add `/webman/` manually.** After opening ChiZMAP from the DSM menu, replace `/3rdparty/` with `/webman/3rdparty/` in the address bar and press Enter. Keep the existing host and port. Include `/webman/` only once. Keep the original package ID `PhotoMapBeta` and bookmark the corrected URL. Replace the example host with the address shown by DSM or QuickConnect.
 
 - **LAN** — `http://192.0.2.10:5000/webman/3rdparty/PhotoMapBeta/index.html`
 - **QC Direct** — `https://your-id.direct.quickconnect.cn/webman/3rdparty/PhotoMapBeta/index.html`
@@ -60,14 +72,19 @@ The relay node `cn4` is illustrative. Actual nodes vary by account, region and n
 
 ## First scan
 
-Select **重新扫描** (rescan) and wait for completion. For subsequent updates, use **更新索引** (update index). After upgrading or restoring an index without a cursor, the first update reconciles basic fields and establishes a cursor.
+Test 1,000 items first. Check the account and space, select the full scan size and choose **重新扫描** (Rescan). For subsequent updates, use **更新索引** (update index). After upgrading or restoring an index without a cursor, the first update reconciles basic fields and establishes a cursor.
+
+### Before switching devices or accounts
+
+**Use a separate browser profile for each DSM account.** The index separates spaces within an origin, without an account key. Local metadata may remain visible after sign-out or disconnection. Use a separate profile and rescan if the account changes or access narrows.
+
+Confirm the NAS, account, space and visibility scope before starting a restore. If unsure, skip it. **Cancel at the cursor prompt still imports the index.** It discards only the saved position. Missing IDs in read-only preview may indicate changed permissions rather than deleted photos.
 
 ## Incremental updates
 
 - Each space has its own cursor. Routine updates fetch changes only. With no changes, the map stays loaded. The first update of an older snapshot can take longer.
 - If an event cannot be resolved, you can rebuild. The old index remains until the new operation succeeds.
 - GPS-only edits and GPS removal are unreliable. A change event can arrive before Photos returns fresh details. A normal refresh preserves valid coordinates.
-- Restore a snapshot cursor only after confirming the same NAS, account and visibility scope. Otherwise restore just the index and let the next update initialize the cursor.
 
 ## Basemaps and keys
 
@@ -112,6 +129,9 @@ Repeated Direct probe failures show a warning. To reconnect, open **连接与恢
 Entries are stored separately per QuickConnect ID. A first Relay visit can record the entry automatically. If you arrive through Direct without a saved entry, enter the original QuickConnect URL manually.
 
 ## Known limitations
+
+- The author recorded 466,503 media items across two spaces on a DS920+ (4 GB, DSM 7.2.1), including items without GPS. See page 23 for timings from different runs. Automatic full map loading pauses on mobile above 50,000 GPS records in one space.
+- Version 1.0.0 has not undergone a comprehensive independent security audit. After a DSM or Photos upgrade, check visibility and test a small scan, thumbnails, dates and an update in a separate profile. Pause writes and keep snapshots if results look wrong.
 
 - Open the folder or image in Photos first if a thumbnail is unavailable.
 - Photos may return stale coordinates after GPS removal until its index refreshes.
