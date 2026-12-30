@@ -6,6 +6,8 @@
 
 [Repository](https://github.com/imJIANGZiYa/chizmap) · [Download SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.0/ChiZMAP-1.0.0.spk) · [Releases](https://github.com/imJIANGZiYa/chizmap/releases)
 
+**User guide (PDF)**　[English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf) · [简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf)
+
 **1.0.0** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
 
 **imJIANGZiYa&城芝士** · [Project attribution](../NOTICE)
