@@ -60,10 +60,11 @@ We tested an AYANEO Pocket AIR Mini (Helio G90T, 2 GB RAM, 4.2-inch 4:3 display)
 
 ## DSM compatibility
 
-| DSM version | ChiZMAP version | Test result |
-| --- | --- | --- |
-| 7.2.1 and 7.2.2 | 1.0.0 | Passed on-device testing on both versions. |
-| 7.3.2 Update 6 | 1.0.1-0005 SPK | All features passed on a DS923+ with 8 GB of RAM. No differences in feature behavior from DSM 7.2 were observed in this test. |
+| DSM version | Test device | ChiZMAP version | Test result |
+| --- | --- | --- | --- |
+| 7.2.1 | DS920+ (4 GB RAM) | 1.0.0 | Passed on-device testing. |
+| 7.2.2 | DS923+ | 1.0.0 | Passed on-device testing. |
+| 7.3.2 Update 6 | DS923+ (8 GB RAM) | 1.0.1-0005 SPK | All features passed. No differences in feature behavior from DSM 7.2 were observed in this test. |
 
 If you run another DSM 7.3 build or DSM 7.4, please share your NAS model, DSM version and results in [GitHub Issues](https://github.com/imJIANGZiYa/chizmap/issues). Reports of successful installs, sign-ins, scans, thumbnail loading and index updates are welcome.
 
