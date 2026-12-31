@@ -58,9 +58,12 @@ We tested an AYANEO Pocket AIR Mini (Helio G90T, 2 GB RAM, 4.2-inch 4:3 display)
 
 ## DSM compatibility
 
-**ChiZMAP 1.0.0 passed testing on both DSM 7.2.1 and DSM 7.2.2.** Testing is underway on DSM 7.3 and 7.4.
+| DSM version | ChiZMAP version | Test result |
+| --- | --- | --- |
+| 7.2.1 and 7.2.2 | 1.0.0 | Passed on-device testing on both versions. |
+| 7.3.2 Update 6 | 1.0.1-0005 SPK | All features passed on a DS923+ with 8 GB of RAM. No differences in feature behavior from DSM 7.2 were observed in this test. |
 
-If you already run DSM 7.3 or 7.4, please try ChiZMAP and share your results in [GitHub Issues](https://github.com/imJIANGZiYa/chizmap/issues). Reports of successful installs, sign-ins, scans, thumbnail loading and index updates are just as welcome as bug reports.
+If you run another DSM 7.3 build or DSM 7.4, please share your NAS model, DSM version and results in [GitHub Issues](https://github.com/imJIANGZiYa/chizmap/issues). Reports of successful installs, sign-ins, scans, thumbnail loading and index updates are welcome.
 
 Include your NAS model, full DSM build number, Synology Photos version, browser and the features you tried. If something fails, include steps to reproduce it and the error message. Redact NAS addresses, QuickConnect IDs, account details, tokens and private photos before sharing.
 

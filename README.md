@@ -59,9 +59,12 @@ AYANEO Pocket AIR Mini（Helio G90T、2 GB 内存、4.2 英寸 4:3 屏幕）通�
 
 ## DSM 兼容性
 
-**ChiZMAP 1.0.0 在 DSM 7.2.1 和 DSM 7.2.2 上均已测试通过。** DSM 7.3 和 7.4 的兼容性正在测试中。
+| DSM 版本 | ChiZMAP 版本 | 实测结果 |
+| --- | --- | --- |
+| 7.2.1、7.2.2 | 1.0.0 | 均已通过实机测试。 |
+| 7.3.2 Update 6 | 1.0.1-0005 SPK | DS923+（8 GB 内存）实测，全部功能通过。与 DSM 7.2 相比暂未发现功能表现差异。 |
 
-如果你的 NAS 正在运行 DSM 7.3 或 7.4，欢迎试用并到 [GitHub Issues](https://github.com/imJIANGZiYa/chizmap/issues) 分享结果。即使没有遇到问题，也欢迎告诉我们哪些功能在你的设备上运行正常，例如安装、登录、扫描、查看缩略图和更新索引。
+欢迎使用其他 DSM 7.3 构建或 DSM 7.4 的用户试用，并到 [GitHub Issues](https://github.com/imJIANGZiYa/chizmap/issues) 分享 NAS 型号、DSM 版本和测试结果。安装、登录、扫描、缩略图和索引更新的成功反馈也欢迎提交。
 
 请注明 NAS 型号、DSM 完整版本号、Synology Photos 版本、浏览器和实际测试的功能。遇到异常时，请附上复现步骤和错误提示，分享前遮盖 NAS 地址、QuickConnect ID、账号、令牌和私人照片。
 
