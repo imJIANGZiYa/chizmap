@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const el=id=>document.getElementById(id);
-const dir='/home/PhotoMap',legacyPattern=/^(personal|shared)-index-v2-\d{13}-[a-f0-9]{16}\.json$/,manifestPattern=/^(personal|shared)-manifest-v1-\d{13}-[a-f0-9]{16}\.json$/;
+const dir='/home/PhotoMap',manifestPattern=/^(personal|shared)-manifest-v1-\d{13}-[a-f0-9]{16}\.json$/;
 const chunkPattern=/^(personal|shared)-chunk-v1-[a-f0-9]{16}-\d{2}\.json$/;
 const SHARDS=64;
 function progress(stage,done=0,total=SHARDS,detail=''){
@@ -12,7 +12,7 @@ function progress(stage,done=0,total=SHARDS,detail=''){
 }
 function progressDone(message){progress(message,1,1);setTimeout(()=>{const b=el('nasprogress');if(b)b.hidden=true;},3500);}
 let working=false,run=0,localCount=0,localMeta=null,refreshingState=false;
-function photos(){const w=win();if(!w)throw Error('Photos 会话未就绪');return w;}
+function photos(){const w=win();if(!w||!window.photoAuthenticated)throw Error('Photos 会话未就绪');return w;}
 function update(){
  const hasSession=!!win()&&window.photoAuthenticated===true;
  const idle=!working&&!busy;
@@ -26,7 +26,12 @@ function update(){
 async function refreshLocalState(){
  if(refreshingState||!window.PhotoIndexDB)return;
  refreshingState=true;
- try{const sp=space();const [count,meta]=await Promise.all([PhotoIndexDB.count(sp),PhotoIndexDB.getMeta(sp)]);if(sp===space()){localCount=count;localMeta=meta;}}
+ try{
+  const sp=space(),e=epoch;
+  if(!window.photoAuthenticated){localCount=0;localMeta=null;return;}
+  const [count,meta]=await Promise.all([PhotoIndexDB.count(sp),PhotoIndexDB.getMeta(sp)]);
+  if(e===epoch&&sp===space()){localCount=count;localMeta=meta;}
+ }
  catch(e){localCount=0;localMeta=null;}
  finally{refreshingState=false;update();}
 }
@@ -48,10 +53,10 @@ el('space').addEventListener('change',()=>refreshLocalState());
 function token(w){for(const r of w.performance.getEntriesByType('resource').slice().reverse()){try{const u=new URL(r.name);if(u.origin===location.origin&&u.searchParams.get('SynoToken'))return u.searchParams.get('SynoToken');}catch{}}throw Error('未取得 Photos 会话令牌，请展开 Photos 并加载照片后重试');}
 async function call(api,method,params){const w=photos();return w.SYNO.API.RequestPromise({api:'SYNO.FileStation.'+api,version:2,method,params});}
 async function list(path){const d=await call('List','list',{folder_path:path,offset:0,limit:1000});if(!Array.isArray(d?.files))throw Error('目录读取失败');return d.files;}
-async function ensure(create){const root=await list('/home');if(root.some(x=>x.isdir&&x.path===dir))return true;if(!create)return false;const d=await call('CreateFolder','create',{folder_path:'/home',name:'PhotoMap',force_parent:false});if(!d?.folders?.some(x=>x.path===dir))throw Error('目录创建失败');return true;}
-async function auth(){const sp=space(),api=sp==='shared'?'SYNO.FotoTeam.Browse.Item':'SYNO.Foto.Browse.Item';const d=await photos().SYNO.API.RequestPromise({api,version:7,method:'list',params:{offset:0,limit:1,additional:['gps']}});if(!Array.isArray(d?.list))throw Error('Photos 未授权');await list('/home');}
+async function ensure(create,guard){const root=await list('/home');guard();if(root.some(x=>x.isdir&&x.path===dir))return true;if(!create)return false;const d=await call('CreateFolder','create',{folder_path:'/home',name:'PhotoMap',force_parent:false});if(!d?.folders?.some(x=>x.path===dir))throw Error('目录创建失败');return true;}
+async function auth(guard){const sp=space(),api=sp==='shared'?'SYNO.FotoTeam.Browse.Item':'SYNO.Foto.Browse.Item';const d=await photos().SYNO.API.RequestPromise({api,version:7,method:'list',params:{offset:0,limit:1,additional:['gps']}});if(!Array.isArray(d?.list))throw Error('Photos 未授权');guard();await list('/home');}
 function url(api,method){const u=new URL('/webapi/entry.cgi',location.origin);u.searchParams.set('api','SYNO.FileStation.'+api);u.searchParams.set('version','2');u.searchParams.set('method',method);u.searchParams.set('SynoToken',token(photos()));return u;}
-async function download(name){if(!legacyPattern.test(name)&&!manifestPattern.test(name)&&!chunkPattern.test(name))throw Error('无效文件名');const u=url('Download','download');u.searchParams.set('path',JSON.stringify([dir+'/'+name]));u.searchParams.set('mode','download');const r=await photos().fetch(u.href,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!r.ok)throw Error('下载 HTTP '+r.status);const blob=await r.blob();if(blob.size>100*1024*1024)throw Error('索引超过100MB');return await blob.text();}
+async function download(name){if(!manifestPattern.test(name)&&!chunkPattern.test(name))throw Error('无效文件名');const u=url('Download','download');u.searchParams.set('path',JSON.stringify([dir+'/'+name]));u.searchParams.set('mode','download');const r=await photos().fetch(u.href,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!r.ok)throw Error('下载 HTTP '+r.status);const blob=await r.blob();if(blob.size>100*1024*1024)throw Error('索引超过100MB');return await blob.text();}
 async function upload(name,text){const form=new FormData();form.append('overwrite','false');form.append('path',dir);form.append('mtime',String(Date.now()));form.append('size','undefined');form.append('file',new Blob([text],{type:'application/json'}),name);const r=await photos().fetch(url('Upload','upload').href,{method:'POST',credentials:'same-origin',body:form,redirect:'error'});let j;try{j=await r.json();}catch{throw Error('上传响应无法解析：'+name);}if(!r.ok||!j.success)throw Error('上传失败 '+name+'（'+errorCode(j)+'）');}
 function validRecord(p){return p&&Number.isSafeInteger(Number(p.id))&&typeof p.filename==='string'&&p.additional&&typeof p.additional==='object';}
 function validate(d,expectedSpace){if(d?.schema!==2||d.space!==expectedSpace||!Number.isSafeInteger(d.offset)||d.offset<0||d.offset>1000000||typeof d.exhausted!=='boolean'||!Array.isArray(d.records)||d.records.length>1000000||d.records.some(p=>!validRecord(p)))throw Error('索引格式无效或空间不匹配');const seen=new Set();for(const p of d.records){const id=Number(p.id);if(seen.has(id))throw Error('索引存在重复照片 ID');seen.add(id);}return d;}
@@ -106,8 +111,28 @@ async function digest(text){
 }
 function nonce(){const a=new Uint8Array(8);if(globalThis.crypto?.getRandomValues)globalThis.crypto.getRandomValues(a);else for(let i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);return Array.from(a,v=>v.toString(16).padStart(2,'0')).join('');}
 function shardFor(id){return Number(id)%SHARDS;}
-async function task(fn){if(working||busy)return;working=true;const g=generation,e=epoch,n=run,sp=space();const guard=()=>{if(g!==generation||e!==epoch||n!==run||sp!==space())throw Error('会话或空间已变化');};el('init').disabled=true;el('space').disabled=true;el('read').disabled=true;el('more').disabled=true;el('increment').disabled=true;el('thumb').disabled=true;update();try{await auth();guard();await fn(guard,sp);}catch(err){const msg=err instanceof Error?err.message:'原生 API 错误 '+errorCode(err);if(el('nasprogresslabel'))el('nasprogresslabel').textContent='恢复中断：'+msg;log('操作失败：'+msg);}finally{working=false;el('init').disabled=false;if(g===generation&&e===epoch){el('space').disabled=false;el('read').disabled=!win();el('more').disabled=exhausted||offset===0;el('increment').disabled=!items.length;el('thumb').disabled=!items.some(ready);}update();await window.refreshLocalIndexStatus?.();}}
-el('nassave').onclick=()=>task(async(guard,sp)=>{
+async function task(fn){
+ const owner=PhotoIndexDB.accountKey();
+ if(working||busy||!owner||!window.photoAuthenticated)return;
+ working=true;
+ const g=generation,e=epoch,n=run,sp=space();
+ const valid=()=>g===generation&&e===epoch&&n===run&&sp===space()&&owner===PhotoIndexDB.accountKey();
+ const guard=()=>{if(!valid())throw Error('会话或空间已变化');};
+ for(const id of ['space','read','more','increment','thumb'])el(id).disabled=true;
+ update();
+ try{await auth(guard);guard();await fn(guard,sp,owner);}
+ catch(err){if(valid()){
+  const msg=err instanceof Error?err.message:'原生 API 错误 '+errorCode(err);
+  el('nasprogresslabel').textContent='操作中断：'+msg;log('操作失败：'+msg);
+ }}
+ finally{
+  working=false;
+  el('space').disabled=busy;el('read').disabled=!window.photoAuthenticated||busy;
+  el('thumb').disabled=busy||!items.some(ready);
+  update();await window.refreshLocalIndexStatus?.();
+ }
+}
+el('nassave').onclick=()=>task(async(guard,sp,owner)=>{
  // IndexedDB is the source of truth. The in-memory items/offset belong to the
  // current page scan session and may be empty after reload or incremental sync.
  const [stored,meta]=await PhotoIndexDB.getSpaceSnapshot(sp);
@@ -123,11 +148,18 @@ el('nassave').onclick=()=>task(async(guard,sp)=>{
  const buckets=Array.from({length:SHARDS},()=>[]);
  for(const r of records)buckets[shardFor(r.id)].push(r);
  const id=nonce(),manifestName=`${sp}-manifest-v1-${Date.now()}-${id}.json`;
- await ensure(true);guard();
+ await ensure(true,guard);guard();
  let previous=null;
  const files=await list(dir);
  const old=files.filter(x=>!x.isdir&&x.name.startsWith(sp+'-manifest-v1-')&&manifestPattern.test(x.name)).sort((a,b)=>b.name.localeCompare(a.name));
- if(old.length){try{previous=JSON.parse(await download(old[0].name));if(previous?.schema!==1||previous?.space!==sp||!Array.isArray(previous?.chunks))previous=null;}catch{previous=null;}}
+ for(const file of old.slice(0,5)){
+  guard();
+  try{
+   const candidate=JSON.parse(await download(file.name));
+   if(candidate?.schema===1&&candidate.space===sp&&candidate.owner===owner&&Array.isArray(candidate.chunks)){previous=candidate;break;}
+  }catch{guard();}
+ }
+ guard();
  if(previous?.complete===true&&!data.complete)throw Error(`为保护 NAS 上较完整的快照，拒绝用当前 ${data.complete?'完整':'部分'}索引（${data.photoCount} 条）覆盖已有完整快照（${previous.photoCount} 条）。请先恢复/补全本地索引后再保存。`);
  // A complete, current index may legitimately be smaller after Photos deletes.
  if(previous?.complete===true&&data.complete&&data.photoCount<Number(previous.photoCount||0)){
@@ -139,6 +171,7 @@ el('nassave').onclick=()=>task(async(guard,sp)=>{
   guard();
   const text=JSON.stringify({schema:1,space:sp,shard:i,records:buckets[i]});
   const hash=await digest(text),prior=previous?.chunks?.find(x=>x.shard===i);
+  guard();
   let name=prior?.name;
   if(!prior||prior.sha256!==hash||!name||!chunkPattern.test(name)){
    name=`${sp}-chunk-v1-${id}-${String(i).padStart(2,'0')}.json`;
@@ -148,7 +181,7 @@ el('nassave').onclick=()=>task(async(guard,sp)=>{
   chunks.push({shard:i,name,sha256:hash,bytes:new Blob([text]).size,count:buckets[i].length});
  }
  guard();
- const manifest={schema:1,space:sp,createdAt:data.createdAt,photoCount:records.length,gpsCount:data.gpsCount,offset:saveOffset,exhausted:saveExhausted,complete:saveComplete,shardCount:SHARDS,chunks};
+ const manifest={schema:1,space:sp,owner,createdAt:data.createdAt,photoCount:records.length,gpsCount:data.gpsCount,offset:saveOffset,exhausted:saveExhausted,complete:saveComplete,shardCount:SHARDS,chunks};
  // Optional additive metadata; v1 Manifest and all 64 chunk formats stay unchanged.
  if(saveComplete&&saveExhausted&&saveOffset===records.length&&PhotoDiffEngine.validCursor(effectiveMeta.browseDiffCursor)){
   manifest.syncBaseline={schema:1,space:sp,sourceRevision:PhotoIndexDB.revisionOf(effectiveMeta),
@@ -162,14 +195,22 @@ el('nassave').onclick=()=>task(async(guard,sp)=>{
  log(`NAS 分块索引保存成功：${records.length.toLocaleString()} 条（${saveComplete?'完整索引':'部分索引'}）；本次上传 ${uploaded.length} 个数据块（${(uploadedBytes/1048576).toFixed(2)} MB），复用 ${unchanged} 个未变化数据块；Manifest 最后提交。未执行全量回读。`);
  await refreshLocalState();
 });
-el('nasload').onclick=()=>task(async(guard,sp)=>{
+el('nasload').onclick=()=>task(async(guard,sp,owner)=>{
  progress('正在准备恢复',0,SHARDS,'读取快照目录');
  if(offset&&!confirm('恢复 NAS 索引将替换当前页面扫描结果，继续？'))return;
- if(!await ensure(false))throw Error('尚无索引目录');
+ if(!await ensure(false,guard))throw Error('尚无索引目录');
+ guard();
  const files=await list(dir);
  const manifests=files.filter(x=>!x.isdir&&x.name.startsWith(sp+'-manifest-v1-')&&manifestPattern.test(x.name)).sort((a,b)=>b.name.localeCompare(a.name));
  let data=null,manifestName='';
- for(const f of manifests.slice(0,5)){try{const m=JSON.parse(await download(f.name));if(m?.schema===1&&m.space===sp&&Array.isArray(m.chunks)&&m.chunks.length===SHARDS){data={manifest:m,records:[]};manifestName=f.name;break;}}catch{guard();}}
+ for(const f of manifests.slice(0,5)){
+  guard();
+  try{
+   const m=JSON.parse(await download(f.name));
+   if(m?.schema===1&&m.space===sp&&m.owner===owner&&Array.isArray(m.chunks)&&m.chunks.length===SHARDS){data={manifest:m,records:[]};manifestName=f.name;break;}
+  }catch{guard();}
+ }
+ guard();
  if(data){
   const seen=new Set();
   const ordered=data.manifest.chunks.slice().sort((a,b)=>a.shard-b.shard);let downloadedBytes=0,totalBytes=ordered.reduce((n,c)=>n+(Number(c.bytes)||0),0);
@@ -178,7 +219,7 @@ el('nasload').onclick=()=>task(async(guard,sp)=>{
    const c=ordered[ci];
    guard();if(!chunkPattern.test(c.name)||!Number.isInteger(c.shard)||c.shard<0||c.shard>=SHARDS)throw Error('Manifest 包含无效数据块引用');
    progress('下载并校验数据块',ci,SHARDS,`${(downloadedBytes/1048576).toFixed(1)} / ${(totalBytes/1048576).toFixed(1)} MB`);
-   const text=await download(c.name);downloadedBytes+=new Blob([text]).size;
+   const text=await download(c.name);guard();downloadedBytes+=new Blob([text]).size;
    if(await digest(text)!==c.sha256)throw Error('数据块 SHA-256 校验失败：'+c.name);
    const block=JSON.parse(text);if(block?.schema!==1||block.space!==sp||block.shard!==c.shard||!Array.isArray(block.records))throw Error('数据块结构或空间不匹配：'+c.name);
    if(block.records.length!==c.count)throw Error('数据块记录数不匹配：'+c.name);
@@ -201,11 +242,7 @@ el('nasload').onclick=()=>task(async(guard,sp)=>{
   await PhotoIndexDB.replaceAll(sp,data.records,{complete:m.complete,offset:m.offset,exhausted:m.exhausted,source:'nas-chunked-snapshot',snapshot:manifestName,createdAt:m.createdAt,syncBaseline},revision);guard();items=data.records;offset=m.offset;exhausted=m.exhausted;renderRows(false);window.refreshLocalIndexStatus?.();progressDone('恢复完成');log(`已恢复分块 NAS 索引：${items.length.toLocaleString()} 条元数据，GPS ${items.filter(validGPS).length.toLocaleString()} 条；${SHARDS} 个数据块均通过 SHA-256 校验。`);
   return;
  }
- const legacy=files.filter(x=>!x.isdir&&x.name.startsWith(sp+'-index-v2-')&&legacyPattern.test(x.name)).sort((a,b)=>b.name.localeCompare(a.name));
- if(!legacy.length)throw Error('没有找到分块 Manifest 或旧版 v2 全量快照');
- let oldData;for(const f of legacy.slice(0,5)){try{oldData=validate(JSON.parse(await download(f.name)),sp);break;}catch{guard();}}
- if(!oldData)throw Error('最近五份旧版 v2 快照均无法读取');
- guard();const revision=await protectLocalBeforeRestore(sp,oldData.records,'旧版 NAS 快照');guard();await PhotoIndexDB.replaceAll(sp,oldData.records,{complete:oldData.complete,offset:oldData.offset,exhausted:oldData.exhausted,source:'nas-legacy-v2',snapshot:legacy[0].name,createdAt:oldData.createdAt},revision);guard();items=oldData.records;offset=oldData.offset;exhausted=oldData.exhausted;renderRows(false);window.refreshLocalIndexStatus?.();log(`已恢复旧版 v2 快照：${items.length.toLocaleString()} 条。建议随后保存一次，迁移为分块格式。`);
+ throw Error('没有找到已绑定当前账号的快照。旧版未绑定账号的 NAS 快照仍保留，请重新扫描建立账号索引。');
 });
 el('clear').addEventListener('click',()=>{++run;log('已断开');update();});window.addEventListener('pagehide',()=>{++run;});setInterval(()=>{update();refreshLocalState();},1500);refreshLocalState();
 })();

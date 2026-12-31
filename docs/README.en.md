@@ -92,13 +92,15 @@ If the DSM menu in 1.0.0 opens a Page not found screen, use the complete URL abo
 
 Test 1,000 items first. Check the account and space, select the full scan size and choose **重新扫描** (Rescan). For subsequent updates, use **更新索引** (update index). After upgrading or restoring an index without a cursor, the first update reconciles basic fields and establishes a cursor.
 
-### P1 open issue — DSM account switching and local index isolation
+### DSM account switching and local index isolation
 
-In an on-device test using one browser profile and NAS address, the next account could still see the previous account’s cached GPS clusters, filenames, capture times and some media attributes. The previous account’s thumbnails failed to load. This issue concerns the local cache. Synology Photos still grants access to originals through the active session. Use a separate browser profile for each account. If you must share a profile, clear ChiZMAP’s local index and related site data before switching. [Test details and cleanup steps](en/PRIVACY.md)
+Versions 1.0.1-0002 and earlier share one local index within a browser profile and NAS address. In a test, the next DSM account could still see the previous account’s cached GPS clusters, filenames and capture times. Synology Photos still authorizes access to originals through the active session. Use separate browser profiles with these versions.
+
+Build 1.0.1-0005 passed on-device testing and loads the local index only after verifying the current DSM account. Upgrading preserves legacy databases and requires no cleanup. Scan again on first use to create the account’s index. If desktop Edge still flickers after reloading, see [upgrade troubleshooting](en/PRIVACY.md#upgrades-and-desktop-edge-troubleshooting).
 
 ### Before switching devices or accounts
 
-**Use a separate browser profile for each DSM account.** The index separates spaces within an origin, without an account key. Local metadata may remain visible after sign-out or disconnection. Use a separate profile and rescan if the account changes or access narrows.
+Separate browser profiles provide additional separation on shared devices. If photo access narrows for the same account, the existing index can still contain previously visible records. Rescan using the current permissions.
 
 Confirm the NAS, account, space and visibility scope before starting a restore. If unsure, skip it. **Cancel at the cursor prompt still imports the index.** It discards only the saved position. Missing IDs in read-only preview may indicate changed permissions rather than deleted photos.
 
@@ -138,7 +140,7 @@ The PWA provides a shortcut and standalone window. Background sync and offline p
 
 ## Data and compatibility
 
-- IndexedDB uses `whatsomap-index`, schema v2, with separate `personal` and `shared` records.
+- Older builds use `whatsomap-index`. Builds with account isolation use `whatsomap-index-account-…`, with a database per account at each NAS address and separate records for personal and shared spaces.
 - Snapshots use a manifest and 64 shards under `/home/PhotoMap`. Branding and UI changes preserve this format and path.
 - You control saves and restores. Snapshots never sync automatically.
 - Use one writer per space at a time for scans, updates, restores and snapshot saves. Multiple devices can browse concurrently, but there is no cross-device write lock.

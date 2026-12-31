@@ -21,26 +21,34 @@ ChiZMAP uses the Synology Photos session in the same browser. Use a trusted devi
 
 ## Shared devices and access changes
 
-Within one browser profile and origin (scheme, host and port), `whatsomap-index` keys photos by `[space,id]` and metadata by `space`. Neither key includes the DSM account. Signing out, switching users, revoking folder access or choosing Clear and disconnect can leave local metadata behind.
+Each origin (scheme, host and port) has separate site data within a browser profile. The 1.0.1-0005 local test build verifies the current DSM account before opening its `whatsomap-index-account-…` database for that origin. The legacy `whatsomap-index` stays on disk. Snapshot restore checks the account binding, and older unbound snapshots remain on the NAS.
 
-- Give each account its own browser profile. Verify visibility in Photos before scanning. Keep older indexes and snapshots away from users with narrower access.
+- Separate browser profiles provide additional separation on shared devices. If access narrows for the same account, verify what is visible in Photos and complete a fresh full scan. Older indexes and snapshots may contain previously visible data.
 - Skip a restore if the source is unclear. Cancel at the cursor prompt still imports metadata. Legacy snapshots may have no prompt.
 - Read-only ID preview compares visible and local IDs without changing records or advancing sync. Reduced access can explain differences. Exported JSON contains sample IDs. Redact it before sharing.
 
-### P1 open issue — DSM account switching and local index isolation
+### Account switching observations in older builds
 
 In an on-device test using the same browser profile and NAS address, account B signed out and account A signed in. The browser still displayed cached GPS clusters from account B. Filenames, capture times and some other indexed media attributes remained readable. B’s thumbnails failed to load in A’s session.
 
-ChiZMAP’s IndexedDB keys use the space and photo ID without a DSM user identifier. Anyone switching accounts in a shared browser profile may see locations, filenames, capture times and other data cached by the previous account. The observation concerns browser storage. Synology Photos still authorizes media requests through the active session, and the test showed no access to B’s original photos from A.
+In releases 1.0.1-0002 and earlier, `whatsomap-index` separates records by space and photo ID. Synology Photos still authorizes media requests through the active session, and A could not load B’s thumbnails during the test.
 
-**Workaround** — Use a separate browser profile for each DSM account. If you must share a profile, clear ChiZMAP’s local index and related site data for that NAS origin before switching accounts. See the cleanup steps below. Avoid alternating between DSM accounts in one browser profile until account isolation is available.
+**Workaround for older builds**. Use separate browser profiles. If you must share one, follow the cleanup steps below for ChiZMAP’s local index at the affected NAS origin before switching accounts.
+
+## Upgrades and desktop Edge troubleshooting
+
+Upgrade and reopen ChiZMAP, leaving legacy ChiZMAP and PhotoMap databases in place. Scan again to create the current account’s index. In one desktop Edge test, the page flickered on reload after an upgrade and recovered after the legacy IndexedDB was deleted. The iOS test showed no flicker. The cause remains unconfirmed.
+
+1. Close other ChiZMAP tabs and installed app windows at the same NAS address. Reopen ChiZMAP in Edge and press `Ctrl+F5` to force a reload.
+2. If the page still flickers, open the same address in an Edge InPrivate window, sign in to Photos and check again. This preserves your regular profile’s data.
+3. If you choose to remove the legacy index and no longer need it for rollback, verify the NAS origin under **DevTools → Application → IndexedDB** and delete only the database named exactly `whatsomap-index`. Keep the `whatsomap-index-account-` databases, site cookies, map keys and NAS snapshots. Deleting the legacy database removes its local indexes for both spaces at that origin. [Microsoft Edge IndexedDB instructions](https://learn.microsoft.com/en-us/microsoft-edge/devtools/storage/indexeddb#delete-an-indexeddb-database).
 
 ## Uninstall and optional cleanup
 
 Skip cleanup when upgrading. Stop writes and keep a trusted copy of anything you need first. **Deleting the database removes both spaces for that origin.** Without a snapshot you will need to scan again.
 
 1. Before uninstalling, open map settings and clear local keys. Manage provider-side keys separately.
-2. Close other map tabs and standalone windows. In desktop Edge, open DevTools → Application → IndexedDB. Check the origin, select `whatsomap-index` and use Delete database. If blocked, close windows holding open connections and retry. See [Edge IndexedDB instructions](https://learn.microsoft.com/en-us/microsoft-edge/devtools/storage/indexeddb/).
+2. Close other map tabs and standalone windows. In desktop Edge, check the origin under DevTools → Application → IndexedDB. For a full uninstall, you can delete the legacy `whatsomap-index` and each `whatsomap-index-account-…` database as needed. If blocked, close windows holding open connections and retry.
 3. Remove only `whatsomap-key-a`, `whatsomap-key-t`, `photomap-basemap` and `whatsomap.connection.v2` from local storage as needed. On relevant QuickConnect domains, remove the matching ID's `whatsomap_qc_entry_` cookie and the legacy `whatsomap_qc_entry` if present. Avoid clearing the entire DSM site.
 4. Check each device, profile and LAN or QC origin. Remove shortcuts and downloaded preview reports. Site-wide mobile cleanup can affect other apps and sessions on that origin.
 5. Uninstall ChiZMAP in DSM Package Center. Its hooks leave local and NAS data alone. To remove snapshots, inspect this user's `/home/PhotoMap` in File Station. Identify files by space and leave unrelated files alone.

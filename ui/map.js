@@ -19,9 +19,9 @@ function safeAttributionControl(){return {onAdd(){attributionRoot=document.creat
 function show(p){openPhotoDetail(p.item)}
 function clearMarkers(){markerRun++;for(const m of markers.values())m.remove();markers.clear();}
 function members(f){return groups[f.properties.idx]?.members||[];}
-async function openFeature(f){const src=map.getSource('photos-local'),c=f.properties.cluster_id,n=f.properties.photo_count||1;if(c==null){const ps=members(f);if(ps.length===1)openPhotoDetail(ps[0]);else if(ps.length)openPlacePhotos(ps);return;}try{if(n<=2000||map.getZoom()>=15){const leaves=await src.getClusterLeaves(c,f.properties.point_count,0);if(src!==map.getSource('photos-local'))return;openPlacePhotos(leaves.flatMap(members));}else map.easeTo({center:f.geometry.coordinates,zoom:await src.getClusterExpansionZoom(c)});}catch(e){el('tilestatus').textContent='聚合读取失败';}}
+async function openFeature(f){if(!window.photoAuthenticated)return;const src=map.getSource('photos-local'),c=f.properties.cluster_id,n=f.properties.photo_count||1;if(c==null){const ps=members(f);if(ps.length===1)openPhotoDetail(ps[0]);else if(ps.length)openPlacePhotos(ps);return;}try{if(n<=2000||map.getZoom()>=15){const leaves=await src.getClusterLeaves(c,f.properties.point_count,0);if(src!==map.getSource('photos-local'))return;openPlacePhotos(leaves.flatMap(members));}else {const zoom=await src.getClusterExpansionZoom(c);if(src===map.getSource('photos-local'))map.easeTo({center:f.geometry.coordinates,zoom});}}catch(e){el('tilestatus').textContent='聚合读取失败';}}
 function drawMarkers(){if(!map?.getSource('photos-local')||!map.getLayer('clusters'))return;const features=map.queryRenderedFeatures({layers:['clusters','photos-local-points']});const next=new Set();for(const f of features){const c=f.properties.cluster_id,n=f.properties.photo_count||1,k=c!=null?'c'+c:'p'+f.properties.idx;next.add(k);if(markers.has(k)){const m=markers.get(k);if(m.getElement().dataset.cover===String(f.properties.cover??f.properties.idx)&&m.getElement().dataset.count===String(n))continue;m.remove();markers.delete(k);}const p=groups[c!=null?f.properties.cover:f.properties.idx]?.members[0];const b=document.createElement('button');b.className='mapthumb';b.dataset.cover=String(f.properties.cover??f.properties.idx);b.dataset.count=String(n);if(p)b.append(photoImage(p,'sm',true));const label=document.createElement('span');label.textContent=n;b.append(label);b.onclick=e=>{e.stopPropagation();openFeature(f);};markers.set(k,new maplibregl.Marker({element:b}).setLngLat(f.geometry.coordinates).addTo(map));}for(const [k,m] of markers)if(!next.has(k)){m.remove();markers.delete(k);}}
-function sync(force=false){if(!map||(!force&&!map.isStyleLoaded()))return;if(!dirty&&map.getSource('photos-local')&&map.getLayer('photos-local-points'))return;const data={type:'FeatureCollection',features:groups.map((p,i)=>({type:'Feature',geometry:{type:'Point',coordinates:[p.lon,p.lat]},properties:{idx:i,cover:i,photo_count:p.members.length}}))};if(map.getSource('photos-local'))map.getSource('photos-local').setData(data);else map.addSource('photos-local',{type:'geojson',data,cluster:true,clusterRadius:48,clusterMaxZoom:19,clusterProperties:{cover:['min',['get','cover']],photo_count:['+',['get','photo_count']]}});if(!map.getLayer('photos-local-points'))map.addLayer({id:'photos-local-points',type:'circle',source:'photos-local',filter:['!', ['has','point_count']],paint:{'circle-radius':7,'circle-color':'#176b78','circle-stroke-color':'#fff','circle-stroke-width':2}});if(!map.getLayer('clusters'))map.addLayer({id:'clusters',type:'circle',source:'photos-local',filter:['has','point_count'],paint:{'circle-radius':15,'circle-color':'#176b78','circle-stroke-color':'#fff','circle-stroke-width':2}});dirty=false;}
+function sync(force=false){if(!window.photoAuthenticated||!map||(!force&&!map.isStyleLoaded()))return;if(!dirty&&map.getSource('photos-local')&&map.getLayer('photos-local-points'))return;const data={type:'FeatureCollection',features:groups.map((p,i)=>({type:'Feature',geometry:{type:'Point',coordinates:[p.lon,p.lat]},properties:{idx:i,cover:i,photo_count:p.members.length}}))};if(map.getSource('photos-local'))map.getSource('photos-local').setData(data);else map.addSource('photos-local',{type:'geojson',data,cluster:true,clusterRadius:48,clusterMaxZoom:19,clusterProperties:{cover:['min',['get','cover']],photo_count:['+',['get','photo_count']]}});if(!map.getLayer('photos-local-points'))map.addLayer({id:'photos-local-points',type:'circle',source:'photos-local',filter:['!', ['has','point_count']],paint:{'circle-radius':7,'circle-color':'#176b78','circle-stroke-color':'#fff','circle-stroke-width':2}});if(!map.getLayer('clusters'))map.addLayer({id:'clusters',type:'circle',source:'photos-local',filter:['has','point_count'],paint:{'circle-radius':15,'circle-color':'#176b78','circle-stroke-color':'#fff','circle-stroke-width':2}});dirty=false;}
 function fit(){if(!map||!points.length)return;const b=new maplibregl.LngLatBounds();for(const p of points)if(Math.abs(p.lat)<=85.0511)b.extend([p.lon,p.lat]);if(!b.isEmpty())map.fitBounds(b,{padding:45,maxZoom:16,duration:0});}
 window.retryMapThumbnails=()=>{clearMarkers();drawMarkers();};
 function rebuildMapIndex(){mapIndex=new Map();for(const item of mapItems){const d=window.photoDateKey?.(item)||'';if(!d)continue;const g=item.additional?.gps;if(g?.latitude==null||g?.longitude==null||g.latitude===''||g.longitude==='')continue;const lat=Number(g.latitude),lon=Number(g.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180||Math.abs(lat)>85.0511)continue;if(!mapIndex.has(d))mapIndex.set(d,[]);mapIndex.get(d).push({item,lat,lon});}}
@@ -37,11 +37,24 @@ async function loadLocalMap(forceFull=false){
  // Clear the previous space immediately so its points are never shown while
  // the newly selected space is loading. This does not delete IndexedDB data.
  clearMarkers();points=[];groups=[];mapItems=[];mapIndex=new Map();dirty=true;
+ if(!window.photoAuthenticated){
+  for(const layer of ['clusters','photos-local-points'])if(map?.getLayer(layer))map.removeLayer(layer);
+  if(map?.getSource('photos-local'))map.removeSource('photos-local');
+  map?.stop();
+  el('mobileload').hidden=true;el('mobileloadtext').textContent='';
+  el('datefilter').hidden=true;dateStart=dateEnd='';
+  for(const id of ['datefrom','dateto'])el(id).value='';
+  el('dateyear').replaceChildren(new Option('自定义日期',''));
+  el('datehint').textContent='';
+  el('mapcount').textContent='等待确认当前 DSM 账号';
+  return;
+ }
  if(map?.getSource('photos-local'))map.getSource('photos-local').setData({type:'FeatureCollection',features:[]});
  el('mapcount').textContent=`正在读取${sp==='shared'?'共享':'个人'}空间本地 GPS 索引…`;
  try{
   stage='统计 GPS 索引';
   const gpsCount=await PhotoIndexDB.countGps(sp);
+  if(run!==localLoadRun||sp!==el('space').value)return;
   const mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||((navigator.maxTouchPoints||0)>1&&Math.min(screen.width,screen.height)<900);
   if(mobile&&gpsCount>50000&&!forceFull){
    el('mobileloadtext').textContent=`当前空间有 ${gpsCount.toLocaleString()} 条 GPS 记录，超过移动端暂定安全阈值 50,000。区域分块加载尚未启用；为避免页面崩溃，已暂停全量地图加载。`;

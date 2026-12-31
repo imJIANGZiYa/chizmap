@@ -21,26 +21,34 @@ ChiZMAP 使用同一浏览器中已登录的 Synology Photos 会话。请只在�
 
 ## 共用设备与权限变化
 
-同一浏览器配置、同一来源（协议、主机名和端口）下，数据库 `whatsomap-index` 的照片键为 `[space,id]`，空间元数据按 `space` 保存。数据库键没有 DSM 账号。更换账号、退出 Photos、撤销共享权限或选择「清除本页并断开」，都不能当作清除本地索引的办法。
+同一浏览器配置下，协议、主机名或端口不同的入口各有自己的站点数据。1.0.1-0005 本地测试版确认当前 DSM 账号后，才打开该来源下该账号专属的 `whatsomap-index-account-…` 数据库。旧库 `whatsomap-index` 保留在原处。新版恢复快照时检查账号绑定，未绑定账号的旧快照仍保存在 NAS 上。
 
-- 每个账号用独立浏览器配置。先在原生 Photos 核实账号和可见范围，再扫描。权限收窄后，不要把旧索引或快照交给新使用者。
+- 共用设备时可以为每个账号使用独立的浏览器配置。同一账号的权限收窄后，请先在原生 Photos 核实可见范围，再完成一次全量扫描。旧索引和快照可能包含此前可见的数据。
 - 未确认来源时不要启动恢复。即使在游标确认时点「取消」，照片元数据仍会导入。旧快照可能没有这一步。
 - 「ID 对账预览（只读）」只比较当前空间可见 ID 与本地 ID，不改数据或推进游标。权限减少也会产生差异。导出的 JSON 含样本 ID，分享前应脱敏。
 
-### P1 待解决　DSM 多账号切换与本地索引隔离
+### 旧版 DSM 账号切换的实测记录
 
 实机测试使用同一浏览器配置和同一 NAS 地址。账号 B 退出、账号 A 登录后，浏览器仍显示 B 留下的 GPS 聚合点。此前索引的文件名、拍摄时间和部分媒体属性仍可读取，B 的缩略图在 A 的会话中加载失败。
 
-ChiZMAP 的 IndexedDB 按空间和照片 ID 保存数据，尚未按 DSM 用户隔离。共用浏览器时，前一账号的照片位置、文件名、拍摄时间和其他缓存元数据可能被后一账号看到。实测涉及浏览器本地缓存。Synology Photos 服务端仍按当前会话授权，本次测试未发现 A 可访问 B 的原始照片。
+1.0.1-0002 及更早版本的 `whatsomap-index` 只按空间和照片 ID 区分记录。Synology Photos 服务端仍按当前会话授权，本次测试中 A 无法加载 B 的缩略图。
 
-**临时处理**　请为不同 DSM 账号使用独立的浏览器配置。若必须共用同一配置，换账号前先清理该 NAS 来源的 ChiZMAP 本地索引及相关站点数据，具体范围见下方清理步骤。在账号隔离完善前，避免在同一浏览器配置中交替使用不同账号。
+**旧版处理方法**　为不同 DSM 账号使用独立的浏览器配置。如果必须共用同一配置，换账号前先按下文清理该 NAS 来源的 ChiZMAP 本地索引。
+
+## 升级与桌面 Edge 排查
+
+直接升级并重新打开 ChiZMAP，保留旧 ChiZMAP 和 PhotoMap 库。首次使用请为当前账号重新扫描。桌面 Edge 有一次升级后刷新闪烁的记录，该次删除旧 IndexedDB 后恢复。同期 iOS 测试未出现闪烁，具体原因尚未确认。
+
+1. 关闭同一 NAS 地址的其他 ChiZMAP 标签页和已安装的窗口。重新打开 ChiZMAP，在 Edge 按 `Ctrl+F5` 强制刷新。
+2. 若仍闪烁，用 Edge InPrivate 窗口访问同一地址并登录 Photos，检查是否也闪烁。这一步保留常用浏览器配置中的数据。
+3. 若要尝试清理旧索引，并且已经确认无需用它回退，在 **开发者工具 → 应用程序 → IndexedDB** 核对当前 NAS 来源，只删除名称完全匹配 `whatsomap-index` 的旧库。保留带 `whatsomap-index-account-` 前缀的新库、站点 Cookie、地图 Key 和 NAS 快照。删除旧库会移除该来源下旧版个人与共享空间的本地索引。参考 [Edge 的 IndexedDB 操作说明](https://learn.microsoft.com/en-us/microsoft-edge/devtools/storage/indexeddb#delete-an-indexeddb-database)。
 
 ## 卸载与可选清理
 
 不需要为升级执行以下清理。若要彻底移除，先结束写入，确认要保留的索引已有可信副本。**删除本地数据库会同时清除该来源两个空间的索引。** 没有快照时只能重扫。
 
 1. 趁套件仍可打开，在「底图与密钥」中选择「清除本设备 Key」。服务商端的密钥需另行管理。
-2. 关闭其他地图标签页和独立窗口。桌面 Edge 打开开发者工具 → 应用程序 → IndexedDB，核对来源，选中 `whatsomap-index` 后用「删除数据库」。若受阻，关闭仍持有连接的窗口再试。参考 [Edge 的 IndexedDB 操作说明](https://learn.microsoft.com/en-us/microsoft-edge/devtools/storage/indexeddb/)。
+2. 关闭其他地图标签页和独立窗口。桌面 Edge 打开开发者工具 → 应用程序 → IndexedDB，核对来源。彻底卸载时可按需删除旧库 `whatsomap-index` 和各账号的 `whatsomap-index-account-…`。若受阻，关闭仍持有连接的窗口再试。
 3. 在同一来源的本地存储中按需删除 `whatsomap-key-a`、`whatsomap-key-t`、`photomap-basemap`、`whatsomap.connection.v2`。在相关 QuickConnect 域只移除对应 ID 的 `whatsomap_qc_entry_` 前缀 Cookie 和存在的旧项 `whatsomap_qc_entry`。不要整站清除 DSM 数据。
 4. 对用过的设备、配置和 LAN/QC 地址分别检查。移除主屏幕快捷方式与下载的对账报告。手机整站清理可能影响同站点其他应用和登录。
 5. 在 DSM 套件中心卸载 ChiZMAP。卸载脚本不负责清理浏览器或 NAS 快照。若需删除快照，在 File Station 检查该用户的 `/home/PhotoMap`，按空间核实下表文件，保留不属于本项目的内容。

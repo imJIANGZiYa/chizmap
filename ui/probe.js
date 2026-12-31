@@ -6,9 +6,47 @@ const log=s=>{$('log').textContent=s;};
 const space=()=>$('space').value;
 const ready=p=>p.additional?.thumbnail?.sm==='ready'&&typeof p.additional.thumbnail.cache_key==='string'&&Number.isSafeInteger(Number(p.additional.thumbnail.unit_id));
 function resetData(){updateCancel?.abort();updateCancel=null;epoch++;offset=0;exhausted=false;stopped=true;$('more').disabled=true;$('increment').disabled=true;$('stop').disabled=true;items=[];window.refreshPhotoMap?.();$('rows').replaceChildren();$('count').textContent='尚未读取';$('thumb').disabled=true;$('gallery').replaceChildren();$('thumbstatus').textContent='';}
-function disconnect(){generation++;clearInterval(timer);timer=null;frame?.remove();frame=null;busy=false;resetData();$('read').disabled=true;$('toggle').disabled=true;$('space').disabled=false;$('framehost').hidden=true;log('已断开，本页数据已清除。');}
+function lockPhotoIndex(){
+ window.photoAuthenticated=false;
+ PhotoIndexDB.setAccount(null);
+ busy=false;resetData();
+ delete window.lastIdReconciliationPreview;
+ for(const id of ['read','reconcile','localrestore','timelineopen','datefilteropen','nasload','nassave'])$(id).disabled=true;
+ $('space').disabled=false;
+ $('localstatus').textContent='等待确认当前 DSM 账号，旧版未按账号区分的本地索引不会加载。';
+ $('nasprogress').hidden=true;
+ window.refreshNasSaveState?.();
+}
+function disconnect(){generation++;clearInterval(timer);timer=null;frame?.remove();frame=null;lockPhotoIndex();$('toggle').disabled=true;$('framehost').hidden=true;log('已断开，本页数据已清除。');}
 function win(){try{const w=frame?.contentWindow;if(w?.location.origin===location.origin&&typeof w.SYNO?.API?.RequestPromise==='function')return w;}catch{}return null;}
-function init(){disconnect();const g=generation;frame=document.createElement('iframe');frame.title='Synology Photos 原生页面';frame.src='/photo/';$('framehost').append(frame);$('framehost').hidden=false;$('toggle').disabled=false;log('正在初始化 Photos…');const start=Date.now();timer=setInterval(()=>{if(g!==generation)return;if(win()){win().performance.setResourceTimingBufferSize(5000);clearInterval(timer);timer=null;window.checkPhotoSession?.();}else if(Date.now()-start>30000){clearInterval(timer);timer=null;log('30 秒内未就绪，请检查登录状态并重连。');window.showPhotoLogin?.();}},500);}
+function init(){
+ disconnect();
+ const current=document.createElement('iframe');
+ frame=current;current.title='Synology Photos 原生页面';current.src='/photo/';
+ function waitForPhotos(){
+  if(frame!==current)return;
+  window.invalidatePhotoSession?.();
+  clearInterval(timer);
+  const start=Date.now();
+  timer=setInterval(()=>{
+   const w=win();
+   if(w){
+    w.performance.setResourceTimingBufferSize(5000);
+    clearInterval(timer);timer=null;window.checkPhotoSession?.('frame');
+   }else if(Date.now()-start>30000){
+    clearInterval(timer);timer=null;
+    log('30 秒内未就绪，请检查登录状态并重连。');window.showPhotoLogin?.();
+   }
+  },500);
+ }
+ current.addEventListener('load',()=>{
+  // A failed Photos API request can redirect the iframe. Do not start
+  // another request from that redirect while the session is unverified.
+  if(window.photoAuthenticated)waitForPhotos();
+ });
+ $('framehost').append(current);$('framehost').hidden=false;$('toggle').disabled=false;
+ waitForPhotos();log('正在初始化 Photos…');
+}
 const photosRequest=w=>(api,method,version,params)=>w.SYNO.API.RequestPromise({api,method,version,params});
 async function scanCursor(request,prefix){
  try{
@@ -19,13 +57,13 @@ async function scanCursor(request,prefix){
 function errorCode(e){const c=e?.code??e?.error?.code;return /^\d+$/.test(String(c))?String(c):'未知';}
 // Reuse the authenticated session token, not the native UI's selected space.
 function template(w){const prefix='/photo/synofoto/api/v2/'+(space()==='shared'?'t':'p')+'/Thumbnail/get';for(const r of w.performance.getEntriesByType('resource').slice().reverse()){try{const u=new URL(r.name);if(u.origin!==location.origin||!/^\/photo\/synofoto\/api\/v2\/[pt]\/Thumbnail\/get$/.test(u.pathname))continue;const token=u.searchParams.get('SynoToken');if(!token)continue;const result=new URL(prefix,location.origin);result.searchParams.set('SynoToken',token);return result;}catch{}}return null;}
-$('init').onclick=init;$('clear').onclick=disconnect;$('toggle').onclick=()=>{$('framehost').hidden=!$('framehost').hidden;};$('space').onchange=()=>{resetData();window.refreshLocalIndexStatus?.();window.refreshNasSaveState?.();log('已切换空间。本地地图索引正在独立读取；启动不会自动下载或恢复 NAS 快照。需要恢复时，请在设置中手动执行。');};
+$('init').onclick=init;$('clear').onclick=disconnect;$('toggle').onclick=()=>{$('framehost').hidden=!$('framehost').hidden;};
 function validGPS(p){const v=p.additional?.gps;return v?.latitude!=null&&v?.longitude!=null&&v.latitude!==''&&v.longitude!==''&&Number.isFinite(Number(v.latitude))&&Number.isFinite(Number(v.longitude))&&Math.abs(Number(v.latitude))<=90&&Math.abs(Number(v.longitude))<=180;}
 function renderRows(fit=false){ $('rows').replaceChildren();for(const p of items.filter(validGPS).slice(0,100)){const v=p.additional?.gps||{},tr=document.createElement('tr');for(const value of [p.id,p.filename,v.latitude,v.longitude]){const td=document.createElement('td');td.textContent=value??'—';tr.append(td);}$('rows').append(tr);} $('count').textContent=`已扫描 ${offset} 条，索引 ${items.length} 条，有效 GPS ${items.filter(validGPS).length} 张`;window.refreshPhotoMap?.(fit);$('thumb').disabled=!items.some(ready);}
 async function scan(mode){
  if(busy||window.isPhotoNasBusy?.())return;
  const w=win();
- if(!w){log('框架未就绪，请重连。');return;}
+ if(!w||!window.photoAuthenticated){log('请先确认当前 DSM 账号。');return;}
  const g=generation,e=epoch,sp=space(),valid=()=>g===generation&&e===epoch&&sp===space();
  const prefix=sp==='shared'?'SYNO.FotoTeam':'SYNO.Foto';
  const request=photosRequest(w);
@@ -130,7 +168,7 @@ async function updateIndex(){
   if(result.mode!=='diff'||result.modifyCount||result.deleteCount){
    // Map and timeline read directly from IndexedDB. Only reload the legacy
    // in-memory diagnostics if they are actually in use.
-   if(items.length){items=await PhotoIndexDB.getAll(sp);if(!valid())return;offset=count;renderRows(false);}
+   if(items.length){const records=await PhotoIndexDB.getAll(sp);if(!valid())return;items=records;offset=count;renderRows(false);}
    else {$('count').textContent='本地索引 '+count.toLocaleString()+' 条';window.refreshPhotoMap?.(false);}
   }
   offset=count;exhausted=true;
@@ -165,6 +203,7 @@ async function previewIdReconciliation(){
  const read=async(...args)=>{if(controller.signal.aborted)throw Error('已停止');const pending=request(...args);let cancel;const aborted=new Promise((_,reject)=>{cancel=()=>reject(Error('已停止'));controller.signal.addEventListener('abort',cancel,{once:true});if(controller.signal.aborted)cancel();});try{return await Promise.race([pending,aborted]);}finally{controller.signal.removeEventListener('abort',cancel);}};
  try{
   const before=await read(prefix+'.Browse.Diff','get_version',7,{});if(!PhotoDiffEngine.validCursor(before))throw Error('无法取得有效的开始游标，已停止对账。');
+  if(!valid())return;
   const local=await PhotoIndexDB.getAll(sp);if(!valid())return;
   const localIds=new Set(local.map(x=>Number(x.id)));if(localIds.size!==local.length)throw Error('本地索引存在重复 ID，拒绝比较。');
   const remoteIds=new Set();let offset=0,pages=0,total=0,lastProgress=0;
@@ -195,20 +234,23 @@ async function previewIdReconciliation(){
 }
 $('read').onclick=()=>scan('fresh');$('more').onclick=()=>scan('continue');$('increment').onclick=updateIndex;$('reconcile').onclick=previewIdReconciliation;$('stop').onclick=()=>{stopped=true;updateCancel?.abort();log('正在停止…');};
 window.refreshLocalIndexStatus=async()=>{
- const sp=space();
+ if(!window.photoAuthenticated)return;
+ const sp=space(),e=epoch;
+ const valid=()=>window.photoAuthenticated&&sp===space()&&e===epoch;
  try{
   const [m,count,gpsCount]=await Promise.all([
    PhotoIndexDB.getMeta(sp),PhotoIndexDB.count(sp),PhotoIndexDB.countGps(sp)
   ]);
-  if(sp!==space())return;
+  if(!valid())return;
   $('localstatus').textContent=m
    ?'本地 IndexedDB：'+count.toLocaleString()+' 条元数据 · GPS '+gpsCount.toLocaleString()+' 条 · '+(m.complete?'完整索引':'未完成/部分索引')+' · '+(PhotoDiffEngine.validCursor(m.browseDiffCursor)?(m.baselineCoverage==='basic-fields'?'增量就绪（基础字段）':'增量就绪'):'待建立增量基准')+' · 更新 '+(m.updatedAt||'未知')
    :'本设备尚无本地索引';
   $('localrestore').disabled=busy||!!window.isPhotoNasBusy?.()||!m||!count;
   $('increment').disabled=window.photoAuthenticated!==true||(!count&&!(m?.complete&&m.browseDiffCursor))||busy||!!window.isPhotoNasBusy?.();
+  if(!busy&&!window.isPhotoNasBusy?.())$('more').disabled=m?.complete!==false||!Number.isSafeInteger(m.scanId);
   if($('reconcile'))$('reconcile').disabled=window.photoAuthenticated!==true||!count||busy||!!window.isPhotoNasBusy?.();
  }catch(e){
-  if(sp!==space())return;
+  if(!valid())return;
   $('localstatus').textContent='IndexedDB 不可用：'+e.message;
   $('localrestore').disabled=true;
   $('increment').disabled=true;
@@ -216,7 +258,23 @@ window.refreshLocalIndexStatus=async()=>{
  }
  window.refreshNasSaveState?.();
 };
-$('localrestore').onclick=async()=>{if(busy||window.isPhotoNasBusy?.())return;try{const meta=await PhotoIndexDB.getMeta(space());if(!meta)throw Error('本地没有可恢复的索引');if(!meta.complete&&!confirm('本地索引尚未完成全量扫描，可能不完整。仍要恢复吗？'))return;const records=await PhotoIndexDB.getAll(space());items=records.map(({space:sp,dateKey,hasGps,gpsKey,scanId,...p})=>p);offset=meta.offset??records.length;exhausted=!!meta.exhausted;renderRows(false);log(`已从本地 IndexedDB 恢复 ${items.length} 条元数据（GPS ${items.filter(validGPS).length} 条）。`);$('more').disabled=meta.complete!==false||!Number.isSafeInteger(meta.scanId);$('increment').disabled=!items.length;}catch(e){log('本地恢复失败：'+e.message);}};
+$('localrestore').onclick=async()=>{
+ if(!window.photoAuthenticated||busy||window.isPhotoNasBusy?.())return;
+ const sp=space(),e=epoch,valid=()=>e===epoch&&sp===space();
+ try{
+  const meta=await PhotoIndexDB.getMeta(sp);
+  if(!valid())return;
+  if(!meta)throw Error('本地没有可恢复的索引');
+  if(!meta.complete&&!confirm('本地索引尚未完成全量扫描，可能不完整。仍要恢复吗？'))return;
+  const records=await PhotoIndexDB.getAll(sp);
+  if(!valid())return;
+  items=records.map(({space:storedSpace,dateKey,hasGps,gpsKey,scanId,...p})=>p);
+  offset=meta.offset??records.length;exhausted=!!meta.exhausted;renderRows(false);
+  log(`已从本地 IndexedDB 恢复 ${items.length} 条元数据（GPS ${items.filter(validGPS).length} 条）。`);
+  $('more').disabled=meta.complete!==false||!Number.isSafeInteger(meta.scanId);
+  $('increment').disabled=!items.length;
+ }catch(e){if(valid())log('本地恢复失败：'+e.message);}
+};
 window.refreshLocalIndexStatus?.();
 $('thumb').onclick=async()=>{const w=win();if(!w||!items.length)return;const g=generation,e=++epoch;const valid=()=>g===generation&&e===epoch;const gallery=$('gallery');gallery.replaceChildren();$('thumb').disabled=true;let ok=0,fail=0;const selected=items.filter(ready).slice(0,5);try{if(!template(w)){ $('framehost').hidden=false;$('thumbstatus').textContent='尚未获取原生会话图片令牌。请展开 Photos 并加载任意空间的照片，再重试。';return;}for(const p of selected){if(!valid())return;const t=p.additional.thumbnail;const cell=document.createElement('div'),img=document.createElement('img'),label=document.createElement('small');img.alt='照片缩略图';img.referrerPolicy='no-referrer';label.textContent=String(p.id);cell.append(img,label);gallery.append(cell);let success=false;for(let attempt=0;attempt<2&&!success&&valid();attempt++){const u=template(w);if(!u)break;u.searchParams.set('id',String(t.unit_id));u.searchParams.set('cache_key',JSON.stringify(t.cache_key));u.searchParams.set('type','"unit"');u.searchParams.set('size','"sm"');success=await new Promise(resolve=>{const finish=v=>{clearTimeout(timeout);img.onload=null;img.onerror=null;resolve(v);};const timeout=setTimeout(()=>finish(false),12000);img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=u.href;});if(!success){img.removeAttribute('src');if(valid())await new Promise(r=>setTimeout(r,600));}}if(!valid())return;if(success)ok++;else{fail++;label.textContent+=' · 加载失败';} $('thumbstatus').textContent=`成功 ${ok} / 失败 ${fail} / 共 ${selected.length}`;}if(fail)$('thumbstatus').textContent+='；请检查会话及所选空间权限，必要时重连。';}finally{if(valid())$('thumb').disabled=false;}};
 window.photoIndex=()=>items;window.photoDateKey=p=>{const n=Number(p.time??p.takentime);if(!Number.isFinite(n)||n<=0)return '';const d=new Date(n<1e12?n*1000:n);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;};window.addEventListener('pagehide',disconnect);window.addEventListener('pageshow',e=>{if(e.persisted)window.startPhotoSession?.();});

@@ -1,12 +1,23 @@
 'use strict';
 (()=>{
-const DB_NAME='whatsomap-index',DB_VERSION=2,PHOTO_STORE='photos',META_STORE='meta';
-let dbPromise=null;
-function open(){
- if(dbPromise)return dbPromise;
- dbPromise=new Promise((resolve,reject)=>{
-  const req=indexedDB.open(DB_NAME,DB_VERSION);
+const DB_VERSION=2,PHOTO_STORE='photos',META_STORE='meta';
+let account=null;
+const accountKey=()=>account?.key??null;
+function setAccount(key){
+ if(key!==null&&(typeof key!=='string'||!/^\d+-\d+$/.test(key)))throw Error('无效账号标识');
+ if(key===accountKey())return;
+ const previous=account;
+ account=key===null?null:{key,db:null,opening:null,transactions:new Set()};
+ if(!previous)return;
+ for(const tx of previous.transactions){try{tx.abort();}catch{}}
+ previous.db?.close();
+}
+function open(scope){
+ if(scope.opening)return scope.opening;
+ scope.opening=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('whatsomap-index-account-'+scope.key,DB_VERSION);
   req.onupgradeneeded=event=>{
+   if(scope!==account){req.transaction.abort();return;}
    const db=req.result;
    let photos;
    if(!db.objectStoreNames.contains(PHOTO_STORE))photos=db.createObjectStore(PHOTO_STORE,{keyPath:['space','id']});
@@ -31,10 +42,33 @@ function open(){
     };
    }
   };
-  req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();dbPromise=null;};resolve(db);};
-  req.onerror=()=>{dbPromise=null;reject(req.error||Error('IndexedDB 打开失败'));};
+  req.onsuccess=()=>{
+   const db=req.result;
+   if(scope!==account){db.close();reject(Error('DSM 会话已变化'));return;}
+   scope.db=db;
+   db.onversionchange=()=>{db.close();scope.db=null;scope.opening=null;};
+   resolve(db);
+  };
+  req.onerror=()=>{scope.opening=null;reject(req.error||Error('IndexedDB 打开失败'));};
  });
- return dbPromise;
+ return scope.opening;
+}
+async function connection(){
+ const scope=account;
+ if(!scope)throw Error('等待确认当前 DSM 账号');
+ const db=await open(scope);
+ if(scope!==account)throw Error('DSM 会话已变化');
+ return {
+  transaction(stores,mode){
+   if(scope!==account)throw Error('DSM 会话已变化');
+   const tx=db.transaction(stores,mode);
+   scope.transactions.add(tx);
+   const forget=()=>scope.transactions.delete(tx);
+   tx.addEventListener('complete',forget,{once:true});
+   tx.addEventListener('abort',forget,{once:true});
+   return tx;
+  }
+ };
 }
 function dateKey(p){
  const n=Number(p?.time??p?.takentime);
@@ -72,10 +106,9 @@ async function writeSpace(space,expectedRevision,write,signal){
  if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0||expectedRevision===Number.MAX_SAFE_INTEGER){
   throw Error('索引写入需要有效的空间修订号');
  }
- const db=await open();
  if(signal?.aborted)throw Object.assign(Error('更新已取消'),{code:'SYNC_CANCELLED'});
+ const db=await connection();const tx=db.transaction([PHOTO_STORE,META_STORE],'readwrite');
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction([PHOTO_STORE,META_STORE],'readwrite');
   const store=tx.objectStore(PHOTO_STORE),metaStore=tx.objectStore(META_STORE);
   const revision=expectedRevision+1;
   let result,failure;
@@ -86,6 +119,7 @@ async function writeSpace(space,expectedRevision,write,signal){
   const cleanup=()=>signal?.removeEventListener('abort',cancel);
   tx.oncomplete=()=>{cleanup();resolve(result);};
   tx.onabort=()=>{cleanup();reject(failure||tx.error||Error('索引写入事务中止'));};
+  if(signal?.aborted){cancel();return;}
   const req=metaStore.get(space);
   req.onsuccess=()=>{
    const previous=req.result;
@@ -286,9 +320,8 @@ async function replaceRecords(space,records,meta,expectedRevision,scan=null,sign
  },signal);
 }
 async function getSpaceSnapshot(space){
- const db=await open();
+ const db=await connection();const tx=db.transaction([PHOTO_STORE,META_STORE],'readonly');
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction([PHOTO_STORE,META_STORE],'readonly');
   const records=tx.objectStore(PHOTO_STORE).index('bySpace').getAll(IDBKeyRange.only(space));
   const meta=tx.objectStore(META_STORE).get(space);
   tx.oncomplete=()=>resolve([records.result||[],meta.result||null]);
@@ -296,19 +329,19 @@ async function getSpaceSnapshot(space){
  });
 }
 async function getAll(space){
- const db=await open();const tx=db.transaction(PHOTO_STORE,'readonly');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly');
  const req=tx.objectStore(PHOTO_STORE).index('bySpace').getAll(IDBKeyRange.only(space));
  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});
 }
 async function count(space){
- const db=await open();const tx=db.transaction(PHOTO_STORE,'readonly');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly');
  const req=tx.objectStore(PHOTO_STORE).index('bySpace').count(IDBKeyRange.only(space));
  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result||0);req.onerror=()=>reject(req.error);});
 }
 function clean(records){return records.map(({space,dateKey,hasGps,gpsKey,scanId,...p})=>p);}
 
 async function getTimelinePage(space,offset=0,limit=100){
- const db=await open(),tx=db.transaction(PHOTO_STORE,'readonly'),idx=tx.objectStore(PHOTO_STORE).index('bySpaceDate');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly'),idx=tx.objectStore(PHOTO_STORE).index('bySpaceDate');
  const range=IDBKeyRange.bound([space,'0000-01-01'],[space,'9999-12-31']);
  return new Promise((resolve,reject)=>{
   const out=[];let skipped=0;
@@ -324,13 +357,13 @@ async function getTimelinePage(space,offset=0,limit=100){
  });
 }
 async function offsetForDate(space,date){
- const db=await open(),tx=db.transaction(PHOTO_STORE,'readonly'),idx=tx.objectStore(PHOTO_STORE).index('bySpaceDate');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly'),idx=tx.objectStore(PHOTO_STORE).index('bySpaceDate');
  const range=IDBKeyRange.bound([space,date],[space,'9999-12-31'],true,true);
  const req=idx.count(range);
  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result||0);req.onerror=()=>reject(req.error||Error('日期定位失败'));});
 }
 async function getDateBounds(space){
- const db=await open(),tx=db.transaction(PHOTO_STORE,'readonly'),idx=tx.objectStore(PHOTO_STORE).index('bySpaceDate');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly'),idx=tx.objectStore(PHOTO_STORE).index('bySpaceDate');
  const range=IDBKeyRange.bound([space,'0000-01-01'],[space,'9999-12-31']);
  return new Promise((resolve,reject)=>{
   let first='',last='',pending=2;
@@ -340,33 +373,33 @@ async function getDateBounds(space){
  });
 }
 async function getByDate(space,key){
- const db=await open(),tx=db.transaction(PHOTO_STORE,'readonly');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly');
  const req=tx.objectStore(PHOTO_STORE).index('bySpaceDate').getAll(IDBKeyRange.only([space,key]));
  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(clean(req.result||[]));req.onerror=()=>reject(req.error);});
 }
 async function getByDateRange(space,start='',end=''){
- const db=await open(),tx=db.transaction(PHOTO_STORE,'readonly');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly');
  const low=start||'0000-01-01',high=end||'9999-12-31';
  const req=tx.objectStore(PHOTO_STORE).index('bySpaceDate').getAll(IDBKeyRange.bound([space,low],[space,high]));
  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(clean(req.result||[]));req.onerror=()=>reject(req.error);});
 }
 async function countGps(space){
- const db=await open(),tx=db.transaction(PHOTO_STORE,'readonly');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly');
  const req=tx.objectStore(PHOTO_STORE).index('bySpaceGpsKey').count(IDBKeyRange.only([space,1]));
  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result||0);req.onerror=()=>reject(req.error);});
 }
 async function getGps(space){
- const db=await open(),tx=db.transaction(PHOTO_STORE,'readonly');
+ const db=await connection();const tx=db.transaction(PHOTO_STORE,'readonly');
  const req=tx.objectStore(PHOTO_STORE).index('bySpaceGpsKey').getAll(IDBKeyRange.only([space,1]));
  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(clean(req.result||[]));req.onerror=()=>reject(req.error);});
 }
 async function getMeta(space){
- const db=await open();const tx=db.transaction(META_STORE,'readonly');const req=tx.objectStore(META_STORE).get(space);
+ const db=await connection();const tx=db.transaction(META_STORE,'readonly');const req=tx.objectStore(META_STORE).get(space);
  return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});
 }
 async function stats(space){
  const [meta,records]=await Promise.all([getMeta(space),getAll(space)]);
  return {meta,count:records.length,gpsCount:records.reduce((n,p)=>n+(p.hasGps?1:0),0)};
 }
-window.PhotoIndexDB={open,normalize,beginScan,writeScanPage,completeScan,applyIncremental,applyDiffBatch,applyReconciliation,replaceSyncBaseline,replaceAll,getSpaceSnapshot,getAll,count,getByDate,getByDateRange,getGps,countGps,getTimelinePage,offsetForDate,getDateBounds,getMeta,revisionOf,stats};
+window.PhotoIndexDB={setAccount,accountKey,normalize,beginScan,writeScanPage,completeScan,applyIncremental,applyDiffBatch,applyReconciliation,replaceSyncBaseline,replaceAll,getSpaceSnapshot,getAll,count,getByDate,getByDateRange,getGps,countGps,getTimelinePage,offsetForDate,getDateBounds,getMeta,revisionOf,stats};
 })();
