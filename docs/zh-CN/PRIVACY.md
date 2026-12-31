@@ -37,11 +37,19 @@ ChiZMAP 使用同一浏览器中已登录的 Synology Photos 会话。请只在�
 
 ## 升级与桌面 Edge 排查
 
-直接升级并重新打开 ChiZMAP，保留旧 ChiZMAP 和 PhotoMap 库。首次使用请为当前账号重新扫描。桌面 Edge 有一次升级后刷新闪烁的记录，该次删除旧 IndexedDB 后恢复。同期 iOS 测试未出现闪烁，具体原因尚未确认。
+正常升级时保留旧 ChiZMAP 和 PhotoMap 索引。重新打开 ChiZMAP 后，为当前账号重新扫描。实测中，桌面 Edge 曾在升级后刷新时反复闪烁，删除旧索引后恢复。同期 iOS 未出现闪烁，具体原因尚未确认。
 
-1. 关闭同一 NAS 地址的其他 ChiZMAP 标签页和已安装的窗口。重新打开 ChiZMAP，在 Edge 按 `Ctrl+F5` 强制刷新。
-2. 若仍闪烁，用 Edge InPrivate 窗口访问同一地址并登录 Photos，检查是否也闪烁。这一步保留常用浏览器配置中的数据。
-3. 若要尝试清理旧索引，并且已经确认无需用它回退，在 **开发者工具 → 应用程序 → IndexedDB** 核对当前 NAS 来源，只删除名称完全匹配 `whatsomap-index` 的旧库。保留带 `whatsomap-index-account-` 前缀的新库、站点 Cookie、地图 Key 和 NAS 快照。删除旧库会移除该来源下旧版个人与共享空间的本地索引。参考 [Edge 的 IndexedDB 操作说明](https://learn.microsoft.com/en-us/microsoft-edge/devtools/storage/indexeddb#delete-an-indexeddb-database)。
+先关闭同一 NAS 地址的其他 ChiZMAP 标签页和已安装的应用窗口，只留下当前页面，按 `Ctrl+F5` 强制刷新。若普通窗口仍闪烁，可以用 Edge 的 InPrivate 窗口访问**同一个地址**，登录 Photos 后对照。若只有普通窗口闪烁，并且你已确认旧索引不再用于回退，可以在普通窗口按下列步骤清理旧 IndexedDB。
+
+### 在 Edge 中只删除旧索引
+
+1. 使用出现闪烁的 **Edge 普通窗口**，确认当前页面的访问方式和地址。HTTP 与 HTTPS、不同端口以及 LAN 与 QuickConnect 的站点数据分别保存。
+2. 按 `Ctrl+Shift+I` 打开开发者工具，选 **应用程序（Application）**。如果标签未显示，在工具栏的 **更多工具（More tools）** 中选择它。
+3. 在左侧 **存储（Storage）** 下展开 **IndexedDB**，点选名称**完全等于** `whatsomap-index` 的数据库。核对右侧显示的来源与当前页面的协议、主机和端口一致。
+4. 在该数据库页面点 **删除数据库（Delete database）**，若 Edge 弹出确认框，核对库名后确认。保留所有 `whatsomap-index-account-…` 数据库和其他名称的库，避开 **清除站点数据（Clear site data）**。若删除受阻，关闭仍打开该地址的旧版页面和应用窗口再试。
+5. 确认旧库已从列表消失，关闭开发者工具，再按 `Ctrl+F5`。确认 ChiZMAP 能连接 Photos，并加载当前账号已建立的索引。若旧库原本就没有，或者删除后仍闪烁，请保留账号库，记录 Edge 版本和访问方式以便反馈。
+
+删除 `whatsomap-index` 会移除该浏览器配置和来源下旧版个人、共享空间的本地索引。上述操作保留新版账号索引、DSM 登录 Cookie、地图 Key、NAS 照片原件和 `/home/PhotoMap` 快照。[Edge 的 IndexedDB 操作说明](https://learn.microsoft.com/en-us/microsoft-edge/devtools/storage/indexeddb#delete-an-indexeddb-database)
 
 ## 卸载与可选清理
 

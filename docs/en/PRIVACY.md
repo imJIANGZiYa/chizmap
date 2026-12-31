@@ -37,11 +37,19 @@ In releases 1.0.1-0002 and earlier, `whatsomap-index` separates records by space
 
 ## Upgrades and desktop Edge troubleshooting
 
-Upgrade and reopen ChiZMAP, leaving legacy ChiZMAP and PhotoMap databases in place. Scan again to create the current account’s index. In one desktop Edge test, the page flickered on reload after an upgrade and recovered after the legacy IndexedDB was deleted. The iOS test showed no flicker. The cause remains unconfirmed.
+Keep legacy ChiZMAP and PhotoMap indexes during a normal upgrade. Reopen ChiZMAP and scan again to create the current account’s index. In one desktop Edge test, the page flickered repeatedly on reload after an upgrade and recovered after the legacy index was deleted. The iOS test showed no flicker. The cause remains unconfirmed.
 
-1. Close other ChiZMAP tabs and installed app windows at the same NAS address. Reopen ChiZMAP in Edge and press `Ctrl+F5` to force a reload.
-2. If the page still flickers, open the same address in an Edge InPrivate window, sign in to Photos and check again. This preserves your regular profile’s data.
-3. If you choose to remove the legacy index and no longer need it for rollback, verify the NAS origin under **DevTools → Application → IndexedDB** and delete only the database named exactly `whatsomap-index`. Keep the `whatsomap-index-account-` databases, site cookies, map keys and NAS snapshots. Deleting the legacy database removes its local indexes for both spaces at that origin. [Microsoft Edge IndexedDB instructions](https://learn.microsoft.com/en-us/microsoft-edge/devtools/storage/indexeddb#delete-an-indexeddb-database).
+Close other ChiZMAP tabs and installed app windows at the same NAS address, then press `Ctrl+F5` in the remaining window. If it still flickers, open the **same address** in an Edge InPrivate window, sign in to Photos, and check again. If only the regular window flickers and you no longer need the legacy index for rollback, follow these steps in the regular window.
+
+### Delete only the legacy index in Edge
+
+1. Use the **regular Edge window** where you saw the flicker and verify the ChiZMAP address. HTTP and HTTPS, different ports, and LAN and QuickConnect entries have separate site data.
+2. Press `Ctrl+Shift+I` to open DevTools and select **Application**. If you do not see it, select it from **More tools** in the toolbar.
+3. Under **Storage**, expand **IndexedDB** and select the database named **exactly** `whatsomap-index`. Check that the origin shown for the database matches the page’s scheme, host and port.
+4. Click **Delete database** on that database’s page. If Edge asks for confirmation, check the name before confirming. Keep all `whatsomap-index-account-…` databases and any other database names. Leave **Clear site data** unused. If the deletion is blocked, close any older tabs or app windows still using that address and retry.
+5. Verify that the legacy database has disappeared from the list. Close DevTools and press `Ctrl+F5` again. Check that ChiZMAP connects to Photos and loads the existing index for the current account. If the legacy database was already absent or the flicker persists, keep the account databases and note the Edge version and connection method when reporting the issue.
+
+Deleting `whatsomap-index` removes the old local index for both spaces in that browser profile and origin. The steps preserve the new account indexes, DSM login cookies, map keys, original photos and `/home/PhotoMap` snapshots. [Microsoft Edge IndexedDB instructions](https://learn.microsoft.com/en-us/microsoft-edge/devtools/storage/indexeddb#delete-an-indexeddb-database)
 
 ## Uninstall and optional cleanup
 
