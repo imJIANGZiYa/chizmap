@@ -18,6 +18,8 @@
 
 Find photos by location and follow a trip through time. ChiZMAP uses your existing Synology Photos session, requests media using the active account’s permissions and leaves originals unchanged.
 
+**DSM 7.2 and 7.3 passed on-device testing**, covering 7.2.1, 7.2.2 and 7.3.2 Update 6. Full map loading was tested with a library of **466,503 media records** across personal and shared spaces. In mainland China, you can choose a WGS84-compatible basemap to avoid the location offset caused by a mismatch with photo GPS coordinates.
+
 [iPhone tests](#iphone-tests-with-a-large-library) · [Android test](#android-handheld-test) · [DSM compatibility](#dsm-compatibility) · [Installation](#installation) · [Basemaps and keys](#basemaps-and-keys) · [Build and test](#build-and-test) · [Privacy](en/PRIVACY.md) · [Security](en/SECURITY_REVIEW.md) · [Third parties](en/THIRD_PARTY_NOTICES.md)
 
 ## Features
