@@ -2,7 +2,7 @@
 
 # 更新记录
 
-## P1 账号隔离（待发布）
+## 1.0.1-0005 — P1 账号隔离
 
 - `1.0.1-0005` 已通过同一浏览器和 NAS 地址下的 DSM 双账号切换实机测试。ChiZMAP 确认账号后加载各自的本地索引，升级保留旧库。
 - 桌面 Edge 有一次刷新闪烁、删除旧库后恢复的记录，iOS 测试正常。原因尚未确认，清理仅用于按需排查。[排查步骤](docs/zh-CN/PRIVACY.md#升级与桌面-edge-排查)
@@ -18,7 +18,7 @@
 ## 1.0.0 文档修订
 
 - 手册附录第 21–25 页新增升级、账号和权限、家庭图库实测、故障处理、卸载与清理。第 8 页列出完整入口和三种连接示例，并单列页面不存在的例外，第 10 页说明取消游标与取消恢复的区别。
-- 这轮仅更新仓库文档。原发布包和标签内的文档不会随主分支自动更新。PDF 在 [中文手册](docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf) 和 [English guide](docs/manuals/ChiZMAP-1.0.0-en.pdf)。
+- 这轮仅更新仓库文档。原发布包和标签内的文档不会随主分支自动更新。PDF 在 [中文手册](https://github.com/imJIANGZiYa/chizmap/blob/2177e801/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf) 和 [English guide](https://github.com/imJIANGZiYa/chizmap/blob/2177e801/docs/manuals/ChiZMAP-1.0.0-en.pdf)。
 
 ## 1.0.0 正式版
 

@@ -4,15 +4,15 @@
 
 **简体中文** | [English](docs/README.en.md)
 
-[项目主页](https://github.com/imJIANGZiYa/chizmap) · [下载 1.0.1 SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/ChiZMAP-1.0.1-0002.spk) · [源码 ZIP](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/ChiZMAP-1.0.1-0002-source.zip) · [SHA-256 校验](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/SHA256SUMS.txt) · [发布说明](https://github.com/imJIANGZiYa/chizmap/releases/tag/v1.0.1)
+[项目主页](https://github.com/imJIANGZiYa/chizmap) · [下载 1.0.1-0005 SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1-0005/ChiZMAP-1.0.1-0005.spk) · [源码 ZIP](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1-0005/ChiZMAP-1.0.1-0005-source.zip) · [SHA-256 校验](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1-0005/SHA256SUMS.txt) · [发布说明](https://github.com/imJIANGZiYa/chizmap/releases/tag/v1.0.1-0005)
 
-**1.0.0 用户手册（PDF）**　[简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf) · [English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf)
+**1.0.1-0005 用户手册（PDF）**　[简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.1-0005-zh-CN.pdf) · [English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.1-0005-en.pdf)
 
 [更新记录与迁移](CHANGELOG.md) · [共用设备与卸载清理](docs/zh-CN/PRIVACY.md)
 
 [开发随笔 · 我为什么做芝士地图](docs/zh-CN/PROJECT_STORY.md)
 
-**1.0.1** · Synology Photos · DSM 7 · [GPL-3.0-only](docs/zh-CN/LICENSE.md)
+**1.0.1-0005** · Synology Photos · DSM 7 · [GPL-3.0-only](docs/zh-CN/LICENSE.md)
 
 **imJIANGZiYa&城芝士** · [项目署名](NOTICE)
 
@@ -67,14 +67,14 @@ AYANEO Pocket AIR Mini（Helio G90T、2 GB 内存、4.2 英寸 4:3 屏幕）通�
 
 ## 安装
 
-1.0.0 PDF 手册由仓库单独提供，可作为通用操作参考。1.0.1 的安装入口以本节为准。第 21–25 页依次介绍升级、权限、实测、排错和卸载。
+1.0.1-0005 的中英文 PDF 手册由仓库单独提供。第 21–25 页依次介绍升级、权限、实测、排错和卸载。
 
-1.0.1 的 DSM 内部版本为 `1.0.1-0002`。套件 ID 和地图访问路径沿用 1.0.0。
+1.0.1 的 DSM 内部版本为 `1.0.1-0005`。套件 ID 和地图访问路径沿用 1.0.0。
 
 1. **确认 Synology Photos 正常运行。** 在套件中心安装并启动 Synology Photos，确认当前账号能够正常浏览所需的个人空间或共享空间。
 2. **设置 Photos 的 `/photo` 别名。** DSM「控制面板 → 登录门户 → 应用程序 → Synology Photos」中启用自定义别名，填写 `photo` 并保存。`/photo` 是 Synology Photos 原生服务入口，不是 ChiZMAP 地图页面地址。
 3. **（通过 QuickConnect 访问时）启用 QuickConnect。** 确认 QuickConnect 已启用，并在外部访问高级设置中允许 Synology Photos 通过 QuickConnect 访问。LAN 局域网访问不依赖 QuickConnect。
-4. **手动安装 ChiZMAP SPK。** 在 DSM 套件中心选择「手动安装」，上传本页提供的 `ChiZMAP-1.0.1-0002.spk`，并按提示完成安装。
+4. **手动安装 ChiZMAP SPK。** 在 DSM 套件中心选择「手动安装」，上传本页提供的 `ChiZMAP-1.0.1-0005.spk`，并按提示完成安装。
 5. **打开 ChiZMAP。** 在局域网安装 1.0.1 后，从 DSM 套件中心点击「打开」即可进入当前 NAS 的完整 ChiZMAP 地址。也可以直接访问下方对应的完整网址。首次使用先在同一浏览器打开 Synology Photos 并完成登录，再回到 ChiZMAP 检查会话。
 
 **ChiZMAP 的完整网址后缀**是 `/webman/3rdparty/PhotoMapBeta/index.html`。以下是三种连接状态的示例网址。
@@ -87,7 +87,7 @@ QC Relay 示例中的 `cn4` 仅用于说明区域节点形式，不代表所有�
 
 ### 历史情况 页面不存在
 
-如果使用旧版 1.0.0 的 DSM 菜单入口时出现「抱歉，您所指定的页面不存在」，请按当前连接方式直接访问上方的完整网址，使用实际的 NAS 地址或 QuickConnect 域名。报错画面见[中文手册第 8 页](docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf#page=8)。
+如果使用旧版 1.0.0 的 DSM 菜单入口时出现「抱歉，您所指定的页面不存在」，请按当前连接方式直接访问上方的完整网址，使用实际的 NAS 地址或 QuickConnect 域名。报错画面见[中文手册第 8 页](docs/manuals/ChiZMAP-1.0.1-0005-zh-CN.pdf#page=8)。
 
 ## 首次建立索引
 
@@ -174,7 +174,7 @@ QC Relay 示例中的 `cn4` 仅用于说明区域节点形式，不代表所有�
 
 ```bash
 python3 build-spk.py --check
-python3 build-spk.py ./ChiZMAP-1.0.1.spk
+python3 build-spk.py ./ChiZMAP-1.0.1-0005.spk
 node tests/smoke.cjs
 node tests/connection-mode.test.cjs
 node tests/map-security.test.cjs

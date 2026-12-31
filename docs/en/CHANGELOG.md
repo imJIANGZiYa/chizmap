@@ -2,7 +2,7 @@
 
 # Changelog
 
-## P1 account isolation (unreleased)
+## 1.0.1-0005 — P1 account isolation
 
 - Build `1.0.1-0005` passed an on-device test switching between two DSM accounts in the same browser at the same NAS address. ChiZMAP verifies the account before loading its index and preserves legacy databases on upgrade.
 - In one desktop Edge test, flickering on reload stopped after the legacy database was removed. The iOS test showed no flicker. The cause remains unconfirmed, and cleanup is optional. [Troubleshooting steps](PRIVACY.md#upgrades-and-desktop-edge-troubleshooting)
@@ -18,7 +18,7 @@
 ## Documentation revision for 1.0.0
 
 - Pages 21–25 cover upgrades, permissions, one home library, troubleshooting and removal. Page 8 lists the full entry path, three connection examples and the Page not found exception. Page 10 explains what Cancel means at the cursor prompt.
-- This update affects repository documentation only. The original package and tag retain their own copies. Read the [English guide](../manuals/ChiZMAP-1.0.0-en.pdf) or [Chinese guide](../manuals/ChiZMAP-1.0.0-zh-CN.pdf).
+- This update affects repository documentation only. The original package and tag retain their own copies. Read the [English guide](https://github.com/imJIANGZiYa/chizmap/blob/2177e801/docs/manuals/ChiZMAP-1.0.0-en.pdf) or [Chinese guide](https://github.com/imJIANGZiYa/chizmap/blob/2177e801/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf).
 
 ## 1.0.0 release
 

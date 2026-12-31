@@ -4,15 +4,15 @@
 
 [简体中文](../README.md) | **English**
 
-[Repository](https://github.com/imJIANGZiYa/chizmap) · [Download 1.0.1 SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/ChiZMAP-1.0.1-0002.spk) · [Source ZIP](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/ChiZMAP-1.0.1-0002-source.zip) · [SHA-256 checksums](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1/SHA256SUMS.txt) · [Release notes](https://github.com/imJIANGZiYa/chizmap/releases/tag/v1.0.1)
+[Repository](https://github.com/imJIANGZiYa/chizmap) · [Download 1.0.1-0005 SPK](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1-0005/ChiZMAP-1.0.1-0005.spk) · [Source ZIP](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1-0005/ChiZMAP-1.0.1-0005-source.zip) · [SHA-256 checksums](https://github.com/imJIANGZiYa/chizmap/releases/download/v1.0.1-0005/SHA256SUMS.txt) · [Release notes](https://github.com/imJIANGZiYa/chizmap/releases/tag/v1.0.1-0005)
 
-**1.0.0 user guide (PDF)**　[English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-en.pdf) · [简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.0-zh-CN.pdf)
+**1.0.1-0005 user guide (PDF)**　[English](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.1-0005-en.pdf) · [简体中文](https://github.com/imJIANGZiYa/chizmap/blob/main/docs/manuals/ChiZMAP-1.0.1-0005-zh-CN.pdf)
 
 [Changelog and migration](en/CHANGELOG.md) · [Shared devices and cleanup](en/PRIVACY.md)
 
 [Developer notes · Why I built ChiZMAP](en/PROJECT_STORY.md)
 
-**1.0.1** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
+**1.0.1-0005** · Synology Photos · DSM 7 · [GPL-3.0-only](en/LICENSE.md)
 
 **imJIANGZiYa&城芝士** · [Project attribution](../NOTICE)
 
@@ -66,14 +66,14 @@ Include your NAS model, full DSM build number, Synology Photos version, browser 
 
 ## Installation
 
-The separate 1.0.0 PDF guides remain useful for general operation. For opening 1.0.1, follow this section. Pages 21–25 cover upgrades, permissions, performance observations, troubleshooting and removal.
+The repository provides separate English and Chinese PDF guides for 1.0.1-0005. Pages 21–25 cover upgrades, permissions, performance observations, troubleshooting and removal.
 
-DSM build `1.0.1-0002` keeps the package ID and map path from 1.0.0. The Chinese labels below match the app.
+DSM build `1.0.1-0005` keeps the package ID and map path from 1.0.0. The Chinese labels below match the app.
 
 1. **Start Synology Photos.** Install it in Package Center and verify that you can browse the personal or shared space you need.
 2. **Configure the Photos alias.** In DSM, open Control Panel → Login Portal → Applications → Synology Photos. Enable the custom alias, enter `photo` and save. The `/photo` path opens Photos. ChiZMAP uses a separate path.
 3. **For QuickConnect access**, enable QuickConnect and allow Synology Photos in the advanced external access settings. LAN access works without QuickConnect.
-4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.1-0002.spk` from the release.
+4. **Install the package.** In Package Center, choose Manual Install and upload `ChiZMAP-1.0.1-0005.spk` from the release.
 5. **Open ChiZMAP.** On the LAN, the 1.0.1 Open button in DSM Package Center opens the complete map URL on the current NAS. You can also use the full URL below for your connection mode. Sign in to Photos in the same browser first, then return to ChiZMAP and check the session.
 
 **The full ChiZMAP URL path** is `/webman/3rdparty/PhotoMapBeta/index.html`. Here are example URLs for three connection modes.
@@ -86,7 +86,7 @@ Replace the example host with the actual NAS address or QuickConnect hostname. T
 
 ### Earlier releases and Page not found
 
-If the DSM menu in 1.0.0 opens a Page not found screen, use the complete URL above for your connection mode, with your actual NAS address or QuickConnect hostname. See the screenshot on [page 8 of the English guide](manuals/ChiZMAP-1.0.0-en.pdf#page=8).
+If the DSM menu in 1.0.0 opens a Page not found screen, use the complete URL above for your connection mode, with your actual NAS address or QuickConnect hostname. See the screenshot on [page 8 of the English guide](manuals/ChiZMAP-1.0.1-0005-en.pdf#page=8).
 
 ## First scan
 
@@ -169,7 +169,7 @@ Use Python 3.9+ for packaging and Node.js for tests. Run from the repository roo
 
 ```bash
 python3 build-spk.py --check
-python3 build-spk.py ./ChiZMAP-1.0.1.spk
+python3 build-spk.py ./ChiZMAP-1.0.1-0005.spk
 node tests/smoke.cjs
 node tests/connection-mode.test.cjs
 node tests/map-security.test.cjs

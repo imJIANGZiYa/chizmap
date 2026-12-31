@@ -21,7 +21,7 @@ ChiZMAP uses the Synology Photos session in the same browser. Use a trusted devi
 
 ## Shared devices and access changes
 
-Each origin (scheme, host and port) has separate site data within a browser profile. The 1.0.1-0005 local test build verifies the current DSM account before opening its `whatsomap-index-account-…` database for that origin. The legacy `whatsomap-index` stays on disk. Snapshot restore checks the account binding, and older unbound snapshots remain on the NAS.
+Each origin (scheme, host and port) has separate site data within a browser profile. Build 1.0.1-0005 verifies the current DSM account before opening its `whatsomap-index-account-…` database for that origin. The legacy `whatsomap-index` stays on disk. Snapshot restore checks the account binding, and older unbound snapshots remain on the NAS.
 
 - Separate browser profiles provide additional separation on shared devices. If access narrows for the same account, verify what is visible in Photos and complete a fresh full scan. Older indexes and snapshots may contain previously visible data.
 - Skip a restore if the source is unclear. Cancel at the cursor prompt still imports metadata. Legacy snapshots may have no prompt.
