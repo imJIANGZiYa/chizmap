@@ -4,6 +4,8 @@
 
 ## 1.0.1-0005 — P1 account isolation
 
+- P2 ArcGIS basemap authentication recovered after replacing the API key. Desktop browser and iPhone retests passed. [Redacted test report](ARCGIS-KEY-RECOVERY-QA.md)
+
 - Build `1.0.1-0005` passed an on-device test switching between two DSM accounts in the same browser at the same NAS address. ChiZMAP verifies the account before loading its index and preserves legacy databases on upgrade.
 - In one desktop Edge test, flickering on reload stopped after the legacy database was removed. The iOS test showed no flicker. The cause remains unconfirmed, and cleanup is optional. [Troubleshooting steps](PRIVACY.md#upgrades-and-desktop-edge-troubleshooting)
 

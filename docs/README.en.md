@@ -160,7 +160,7 @@ Entries are stored separately per QuickConnect ID. A first Relay visit can recor
 
 ## Known limitations
 
-- **P2: ArcGIS OSM vector and raster layers can fail to load on iPhone.** The reported issue persisted after restoring the collapsible attribution control. Try another basemap if affected.
+- **P2 resolved in testing: ArcGIS basemap authentication failure.** Replacing the API key restored basemaps and photo locations in a desktop browser and on iPhone. The reason the old key was rejected remains unconfirmed. [Redacted test report](en/ARCGIS-KEY-RECOVERY-QA.md)
 
 - Version 1.0.0 has not undergone a comprehensive independent security audit. After a DSM or Photos upgrade, check visibility and test a small scan, thumbnails, dates and an update in a separate profile. Pause writes and keep snapshots if results look wrong.
 

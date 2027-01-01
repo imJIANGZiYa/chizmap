@@ -4,6 +4,8 @@
 
 ## 1.0.1-0005 — P1 账号隔离
 
+- P2 ArcGIS 底图认证异常已通过更换 API Key 恢复，桌面与 iPhone 复测通过。[脱敏实测记录](docs/zh-CN/ARCGIS-KEY-RECOVERY-QA.md)
+
 - `1.0.1-0005` 已通过同一浏览器和 NAS 地址下的 DSM 双账号切换实机测试。ChiZMAP 确认账号后加载各自的本地索引，升级保留旧库。
 - 桌面 Edge 有一次刷新闪烁、删除旧库后恢复的记录，iOS 测试正常。原因尚未确认，清理仅用于按需排查。[排查步骤](docs/zh-CN/PRIVACY.md#升级与桌面-edge-排查)
 
